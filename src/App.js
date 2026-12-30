@@ -84,6 +84,8 @@ import MembersPortal from "pages/MembersPortal";
 import AdminDashboard from "admin/AdminDashboard";
 import { isAdminUser } from "admin/adminConfig";
 import { getScenarioRoutes } from "routes/scenarioRoutes";
+import AddProviderPage from "pages/AddProviderPage";
+import { fetchAllProviders, loadCustomProviders } from "data/providerStore";
 
 // ---------------------------------------------------------------------------
 // Material Design Theme Configuration for Sels Pitts, LLC
@@ -590,6 +592,20 @@ export default function App() {
     return () => unsubscribe();
   }, []);
 
+  // Directory Providers state (initial + member/admin additions)
+  const [providers, setProviders] = useState(() => [
+    ...INITIAL_DIRECTORY_DATA,
+    ...loadCustomProviders(),
+  ]);
+
+  useEffect(() => {
+    fetchAllProviders(INITIAL_DIRECTORY_DATA).then((all) => {
+      if (Array.isArray(all) && all.length > 0) {
+        setProviders(all);
+      }
+    });
+  }, []);
+
   // Directory Filter & Sort States
   const [selectedService, setSelectedService] = useState("");
   const [selectedState, setSelectedState] = useState("All States");
@@ -599,11 +615,9 @@ export default function App() {
 
   // Derive unique states dynamically from dataset
   const availableStates = useMemo(() => {
-    const uniqueStates = Array.from(
-      new Set(INITIAL_DIRECTORY_DATA.map((item) => item.state))
-    ).sort();
+    const uniqueStates = Array.from(new Set(providers.map((item) => item.state))).sort();
     return ["All States", ...uniqueStates];
-  }, []);
+  }, [providers]);
 
   // Handle column sorting
   const handleRequestSort = (property) => {
@@ -628,26 +642,36 @@ export default function App() {
       return [];
     }
 
-    return INITIAL_DIRECTORY_DATA.filter((row) => {
-      const matchesService =
-        selectedService === "" ||
-        selectedService === "All Services" ||
-        row.service === selectedService;
-      const matchesState = selectedState === "All States" || row.state === selectedState;
-      const matchesSearch =
-        providerSearch.trim() === "" ||
-        row.provider.toLowerCase().includes(providerSearch.toLowerCase()) ||
-        row.phone.includes(providerSearch.trim());
+    return providers
+      .filter((row) => {
+        const matchesService =
+          selectedService === "" ||
+          selectedService === "All Services" ||
+          row.service === selectedService;
+        const matchesState = selectedState === "All States" || row.state === selectedState;
+        const matchesSearch =
+          providerSearch.trim() === "" ||
+          row.provider.toLowerCase().includes(providerSearch.toLowerCase()) ||
+          row.phone.includes(providerSearch.trim());
 
-      return matchesService && matchesState && matchesSearch;
-    }).sort((a, b) => {
-      const valA = a[orderBy].toLowerCase();
-      const valB = b[orderBy].toLowerCase();
-      if (valA < valB) return orderDirection === "asc" ? -1 : 1;
-      if (valA > valB) return orderDirection === "asc" ? 1 : -1;
-      return 0;
-    });
-  }, [hasActiveFilters, selectedService, selectedState, providerSearch, orderBy, orderDirection]);
+        return matchesService && matchesState && matchesSearch;
+      })
+      .sort((a, b) => {
+        const valA = (a[orderBy] || "").toLowerCase();
+        const valB = (b[orderBy] || "").toLowerCase();
+        if (valA < valB) return orderDirection === "asc" ? -1 : 1;
+        if (valA > valB) return orderDirection === "asc" ? 1 : -1;
+        return 0;
+      });
+  }, [
+    providers,
+    hasActiveFilters,
+    selectedService,
+    selectedState,
+    providerSearch,
+    orderBy,
+    orderDirection,
+  ]);
 
   // Smooth scroll helper
   const scrollToSection = (sectionId) => {
@@ -1617,6 +1641,15 @@ export default function App() {
                                 >
                                   {row.provider}
                                 </Typography>
+                                {row.address && (
+                                  <Typography
+                                    variant="caption"
+                                    color="text.secondary"
+                                    display="block"
+                                  >
+                                    {row.address}
+                                  </Typography>
+                                )}
                                 <Typography
                                   variant="caption"
                                   color="text.secondary"
@@ -1730,12 +1763,26 @@ export default function App() {
           <Route path="/register" element={<AuthPage mode="register" />} />
           {getScenarioRoutes({ authChecked, currentUser })}
           <Route
+            path="/add-provider"
+            element={
+              !authChecked ? null : currentUser ? (
+                <AddProviderPage
+                  user={currentUser}
+                  onProviderAdded={(newProv) => setProviders((prev) => [...prev, newProv])}
+                />
+              ) : (
+                <Navigate to="/login" replace />
+              )
+            }
+          />
+          <Route
             path="/admin/*"
             element={
               !authChecked ? null : currentUser ? (
                 <AdminDashboard
                   user={currentUser}
-                  providers={INITIAL_DIRECTORY_DATA}
+                  providers={providers}
+                  onProviderAdded={(newProv) => setProviders((prev) => [...prev, newProv])}
                   onSignOut={handleSignOut}
                 />
               ) : (
@@ -1747,7 +1794,7 @@ export default function App() {
             path="/members/*"
             element={
               !authChecked ? null : currentUser ? (
-                <MembersPortal user={currentUser} onSignOut={handleSignOut} />
+                <MembersPortal user={currentUser} providers={providers} onSignOut={handleSignOut} />
               ) : (
                 <Navigate to="/login" replace />
               )

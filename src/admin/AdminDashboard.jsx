@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import PropTypes from "prop-types";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Alert,
   Avatar,
@@ -33,6 +33,7 @@ import {
   Typography,
 } from "@mui/material";
 import {
+  AddBusiness as AddBusinessIcon,
   AdminPanelSettings as AdminPanelSettingsIcon,
   ArrowBack as ArrowBackIcon,
   CheckCircle as CheckCircleIcon,
@@ -67,6 +68,7 @@ import {
   updateMemberRecord,
 } from "../members/utils/quizEngine";
 import TrackScoreGraphs from "../components/TrackScoreGraphs";
+import AddProviderPage from "../pages/AddProviderPage";
 
 const LMS_TRACK_SUMMARY = [
   {
@@ -118,10 +120,11 @@ const getOverallAvg = (member) => {
   return attempts > 0 ? Math.round(totalSum / attempts) : -1;
 };
 
-export default function AdminDashboard({ user, providers, onSignOut }) {
+export default function AdminDashboard({ user, providers, onProviderAdded, onSignOut }) {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState(0);
   const [tablesMenuOpen, setTablesMenuOpen] = useState(true);
+  const [formsMenuOpen, setFormsMenuOpen] = useState(true);
   const [providerFilter, setProviderFilter] = useState("");
   const [memberRows, setMemberRows] = useState([]);
   const [nameQuery, setNameQuery] = useState("");
@@ -399,6 +402,45 @@ export default function AdminDashboard({ user, providers, onSignOut }) {
             </Collapse>
 
             <ListItemButton
+              onClick={() => setFormsMenuOpen((prev) => !prev)}
+              sx={{ borderBottom: "1px solid", borderColor: "divider" }}
+            >
+              <ListItemIcon sx={{ minWidth: 36 }}>
+                <DescriptionIcon color="primary" fontSize="small" />
+              </ListItemIcon>
+              <ListItemText
+                primary="Forms"
+                primaryTypographyProps={{ variant: "body2", fontWeight: 700 }}
+              />
+              {formsMenuOpen ? (
+                <ExpandLessIcon fontSize="small" color="action" />
+              ) : (
+                <ExpandMoreIcon fontSize="small" color="action" />
+              )}
+            </ListItemButton>
+
+            <Collapse in={formsMenuOpen} timeout="auto" unmountOnExit>
+              <List component="div" disablePadding>
+                <ListItemButton
+                  component={Link}
+                  to="/add-provider"
+                  sx={{ pl: 4, borderBottom: "1px solid", borderColor: "divider" }}
+                >
+                  <ListItemIcon sx={{ minWidth: 32 }}>
+                    <AddBusinessIcon color="secondary" fontSize="small" />
+                  </ListItemIcon>
+                  <ListItemText
+                    primary="Provider Form"
+                    primaryTypographyProps={{
+                      variant: "body2",
+                      fontWeight: 500,
+                    }}
+                  />
+                </ListItemButton>
+              </List>
+            </Collapse>
+
+            <ListItemButton
               selected={activeTab === 4}
               onClick={() => setActiveTab(4)}
               sx={{ borderBottom: "1px solid", borderColor: "divider" }}
@@ -597,6 +639,13 @@ export default function AdminDashboard({ user, providers, onSignOut }) {
                     onClick={() => navigate("/members")}
                   >
                     View Members Portal
+                  </Button>
+                  <Button
+                    variant="contained"
+                    color="primary"
+                    onClick={() => navigate("/add-provider")}
+                  >
+                    + Add Testing Provider
                   </Button>
                   <Button variant="outlined" onClick={() => setActiveTab(2)}>
                     Inspect All {providers.length} Providers
@@ -994,13 +1043,22 @@ export default function AdminDashboard({ user, providers, onSignOut }) {
                 <Typography variant="h6" fontWeight={700} color="primary.main">
                   Directory Providers ({filteredProviders.length} of {providers.length})
                 </Typography>
-                <TextField
-                  size="small"
-                  label="Filter by provider, service, or state"
-                  value={providerFilter}
-                  onChange={(e) => setProviderFilter(e.target.value)}
-                  sx={{ minWidth: { sm: 300 } }}
-                />
+                <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
+                  <TextField
+                    size="small"
+                    label="Filter by provider, service, or state"
+                    value={providerFilter}
+                    onChange={(e) => setProviderFilter(e.target.value)}
+                    sx={{ minWidth: { sm: 260 } }}
+                  />
+                  <Button
+                    variant="contained"
+                    color="secondary"
+                    onClick={() => navigate("/add-provider")}
+                  >
+                    + Add Provider
+                  </Button>
+                </Stack>
               </Stack>
               <TableContainer component={Paper} variant="outlined">
                 <Table size="small">
@@ -1008,7 +1066,8 @@ export default function AdminDashboard({ user, providers, onSignOut }) {
                     <TableRow>
                       <TableCell>ID</TableCell>
                       <TableCell>Service</TableCell>
-                      <TableCell>Provider</TableCell>
+                      <TableCell>Clinic / Provider</TableCell>
+                      <TableCell>Description</TableCell>
                       <TableCell>Phone</TableCell>
                       <TableCell>State</TableCell>
                     </TableRow>
@@ -1023,6 +1082,16 @@ export default function AdminDashboard({ user, providers, onSignOut }) {
                         <TableCell>
                           <Typography variant="body2" fontWeight={600}>
                             {row.provider}
+                          </Typography>
+                          {row.address && (
+                            <Typography variant="caption" color="text.secondary" display="block">
+                              {row.address}
+                            </Typography>
+                          )}
+                        </TableCell>
+                        <TableCell>
+                          <Typography variant="body2" color="text.secondary">
+                            {row.notes || "—"}
                           </Typography>
                         </TableCell>
                         <TableCell>{row.phone}</TableCell>
@@ -1112,6 +1181,11 @@ export default function AdminDashboard({ user, providers, onSignOut }) {
               </Alert>
             </Paper>
           )}
+
+          {/* TAB 5: PROVIDER FORM */}
+          {activeTab === 5 && (
+            <AddProviderPage embedded user={user} onProviderAdded={onProviderAdded} />
+          )}
         </Box>
       </Box>
     </Box>
@@ -1134,5 +1208,10 @@ AdminDashboard.propTypes = {
       state: PropTypes.string.isRequired,
     })
   ).isRequired,
+  onProviderAdded: PropTypes.func,
   onSignOut: PropTypes.func.isRequired,
+};
+
+AdminDashboard.defaultProps = {
+  onProviderAdded: null,
 };

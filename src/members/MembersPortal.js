@@ -120,7 +120,7 @@ const CERTIFICATION_TRACKS = [
   },
 ];
 
-export default function MembersPortal({ user, onSignOut }) {
+export default function MembersPortal({ user, providers, onSignOut }) {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState(0);
 
@@ -462,6 +462,13 @@ export default function MembersPortal({ user, onSignOut }) {
                   onClick={() => setActiveTab(3)}
                 >
                   View SOPs &amp; Audit Kits
+                </Button>
+                <Button
+                  variant="contained"
+                  color="secondary"
+                  onClick={() => navigate("/add-provider")}
+                >
+                  + Add Testing Provider
                 </Button>
               </Stack>
             </Paper>
@@ -1297,7 +1304,7 @@ export default function MembersPortal({ user, onSignOut }) {
                   Complete chain-of-custody testing provider directory listing service category,
                   provider name, scope description, phone number, and state.
                 </Typography>
-                <Box sx={{ mb: 2.5 }}>
+                <Stack direction="row" spacing={1.5} flexWrap="wrap" sx={{ mb: 2.5 }}>
                   <Button
                     size="small"
                     variant="outlined"
@@ -1309,15 +1316,23 @@ export default function MembersPortal({ user, onSignOut }) {
                   >
                     Download Testing Sites Directory PDF
                   </Button>
-                </Box>
+                  <Button
+                    size="small"
+                    variant="contained"
+                    color="secondary"
+                    onClick={() => navigate("/add-provider")}
+                  >
+                    + Add Testing Provider
+                  </Button>
+                </Stack>
                 <Stack spacing={2.5}>
                   {Object.entries(
-                    [...INITIAL_DIRECTORY_DATA]
+                    [...(providers && providers.length > 0 ? providers : INITIAL_DIRECTORY_DATA)]
                       .sort(
                         (a, b) =>
-                          a.state.localeCompare(b.state) ||
-                          a.city.localeCompare(b.city) ||
-                          a.provider.localeCompare(b.provider)
+                          (a.state || "").localeCompare(b.state || "") ||
+                          (a.city || a.address || "").localeCompare(b.city || b.address || "") ||
+                          (a.provider || "").localeCompare(b.provider || "")
                       )
                       .reduce((groups, row) => {
                         if (!groups[row.state]) {
@@ -1396,9 +1411,22 @@ export default function MembersPortal({ user, onSignOut }) {
                             {clinics.map((row) => (
                               <TableRow key={row.id} hover>
                                 <TableCell sx={{ fontWeight: 700, whiteSpace: "nowrap" }}>
-                                  {row.city}
+                                  {row.city || row.address || "—"}
                                 </TableCell>
-                                <TableCell sx={{ fontWeight: 600 }}>{row.provider}</TableCell>
+                                <TableCell>
+                                  <Typography variant="body2" fontWeight={600}>
+                                    {row.provider}
+                                  </Typography>
+                                  {row.address && (
+                                    <Typography
+                                      variant="caption"
+                                      color="text.secondary"
+                                      display="block"
+                                    >
+                                      {row.address}
+                                    </Typography>
+                                  )}
+                                </TableCell>
                                 <TableCell sx={{ whiteSpace: "nowrap" }}>{row.service}</TableCell>
                                 <TableCell>{row.notes}</TableCell>
                                 <TableCell sx={{ whiteSpace: "nowrap" }}>{row.phone}</TableCell>
@@ -1591,5 +1619,10 @@ MembersPortal.propTypes = {
       })
     ),
   }).isRequired,
+  providers: PropTypes.arrayOf(PropTypes.object),
   onSignOut: PropTypes.func.isRequired,
+};
+
+MembersPortal.defaultProps = {
+  providers: null,
 };
