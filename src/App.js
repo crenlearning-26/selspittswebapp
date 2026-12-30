@@ -43,6 +43,7 @@ import {
   DialogActions,
   Stack,
   Alert,
+  Avatar,
   useMediaQuery,
 } from "@mui/material";
 import {
@@ -64,8 +65,21 @@ import {
   Science as ScienceIcon,
   PersonOutline as PersonOutlineIcon,
   LockOutlined as LockOutlinedIcon,
+  Google as GoogleIcon,
+  GitHub as GitHubIcon,
+  Logout as LogoutIcon,
 } from "@mui/icons-material";
+import {
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+} from "firebase/auth";
+import { auth, googleProvider, githubProvider } from "./firebase";
 import TestingServicesAccordion from "components/TestingServicesAccordion";
+import AuthPage from "components/AuthPage";
+import MembersPortal from "members/MembersPortal";
 
 // ---------------------------------------------------------------------------
 // Material Design Theme Configuration for Sels Pitts, LLC
@@ -499,6 +513,23 @@ export default function App() {
   const [authTab, setAuthTab] = useState("login"); // 'login' | 'free' | 'pro'
   const [selectedProviderModal, setSelectedProviderModal] = useState(null);
 
+  // Firebase Auth States
+  const [currentUser, setCurrentUser] = useState(null);
+  const [authChecked, setAuthChecked] = useState(false);
+  const [isSignUpMode, setIsSignUpMode] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [authError, setAuthError] = useState("");
+  const [authLoading, setAuthLoading] = useState(false);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      setCurrentUser(user);
+      setAuthChecked(true);
+    });
+    return () => unsubscribe();
+  }, []);
+
   // Directory Filter & Sort States
   const [selectedService, setSelectedService] = useState("");
   const [selectedState, setSelectedState] = useState("All States");
@@ -596,7 +627,45 @@ export default function App() {
 
   const openPortalDialog = (mode) => {
     setAuthTab(mode);
+    setAuthError("");
     setAuthDialogOpen(true);
+  };
+
+  const handleEmailAuth = async (e) => {
+    e.preventDefault();
+    setAuthError("");
+    setAuthLoading(true);
+    try {
+      if (isSignUpMode) {
+        await createUserWithEmailAndPassword(auth, email.trim(), password);
+      } else {
+        await signInWithEmailAndPassword(auth, email.trim(), password);
+      }
+      setEmail("");
+      setPassword("");
+      setAuthDialogOpen(false);
+    } catch (err) {
+      setAuthError(err.message.replace("Firebase: ", ""));
+    } finally {
+      setAuthLoading(false);
+    }
+  };
+
+  const handleOAuthSignIn = async (provider) => {
+    setAuthError("");
+    setAuthLoading(true);
+    try {
+      await signInWithPopup(auth, provider);
+      setAuthDialogOpen(false);
+    } catch (err) {
+      setAuthError(err.message.replace("Firebase: ", ""));
+    } finally {
+      setAuthLoading(false);
+    }
+  };
+
+  const handleSignOut = async () => {
+    await signOut(auth);
   };
 
   return (
@@ -681,14 +750,55 @@ export default function App() {
                     Pro LMS Training
                   </Button>
                   <Divider orientation="vertical" flexItem sx={{ mx: 1, my: 1 }} />
-                  <Button
-                    variant="outlined"
-                    color="primary"
-                    startIcon={<LockOutlinedIcon fontSize="small" />}
-                    onClick={() => openPortalDialog("login")}
-                  >
-                    Login
-                  </Button>
+                  {currentUser ? (
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <Avatar
+                        src={currentUser.photoURL || undefined}
+                        alt={currentUser.displayName || currentUser.email || "User"}
+                        sx={{ width: 30, height: 30, bgcolor: "primary.main", fontSize: "0.85rem" }}
+                      >
+                        {(currentUser.displayName || currentUser.email || "U")[0].toUpperCase()}
+                      </Avatar>
+                      <Typography variant="body2" fontWeight={600} color="text.primary">
+                        {currentUser.displayName || currentUser.email}
+                      </Typography>
+                      <Button
+                        variant="contained"
+                        color="primary"
+                        size="small"
+                        onClick={() => navigate("/members")}
+                      >
+                        Members Portal
+                      </Button>
+                      <Button
+                        variant="outlined"
+                        color="primary"
+                        size="small"
+                        startIcon={<LogoutIcon fontSize="small" />}
+                        onClick={handleSignOut}
+                      >
+                        Sign Out
+                      </Button>
+                    </Stack>
+                  ) : (
+                    <Stack direction="row" spacing={1}>
+                      <Button
+                        variant="outlined"
+                        color="primary"
+                        startIcon={<LockOutlinedIcon fontSize="small" />}
+                        onClick={() => navigate("/login")}
+                      >
+                        Login
+                      </Button>
+                      <Button
+                        variant="contained"
+                        color="primary"
+                        onClick={() => navigate("/register")}
+                      >
+                        Register
+                      </Button>
+                    </Stack>
+                  )}
                 </Stack>
               ) : (
                 <IconButton
@@ -729,18 +839,62 @@ export default function App() {
               </ListItem>
             </List>
             <Divider sx={{ my: 1.5 }} />
-            <Button
-              fullWidth
-              variant="contained"
-              color="primary"
-              startIcon={<LockOutlinedIcon />}
-              onClick={() => {
-                setMobileMenuOpen(false);
-                openPortalDialog("login");
-              }}
-            >
-              Portal Login
-            </Button>
+            {currentUser ? (
+              <Stack spacing={1}>
+                <Typography variant="body2" fontWeight={600} color="text.primary" sx={{ px: 1 }}>
+                  {currentUser.displayName || currentUser.email}
+                </Typography>
+                <Button
+                  fullWidth
+                  variant="contained"
+                  color="primary"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    navigate("/members");
+                  }}
+                >
+                  Members Portal
+                </Button>
+                <Button
+                  fullWidth
+                  variant="outlined"
+                  color="primary"
+                  startIcon={<LogoutIcon />}
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    handleSignOut();
+                  }}
+                >
+                  Sign Out
+                </Button>
+              </Stack>
+            ) : (
+              <Stack spacing={1}>
+                <Button
+                  fullWidth
+                  variant="contained"
+                  color="primary"
+                  startIcon={<LockOutlinedIcon />}
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    navigate("/login");
+                  }}
+                >
+                  Portal Login
+                </Button>
+                <Button
+                  fullWidth
+                  variant="outlined"
+                  color="primary"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    navigate("/register");
+                  }}
+                >
+                  Register
+                </Button>
+              </Stack>
+            )}
           </Box>
         </Drawer>
 
@@ -1482,6 +1636,18 @@ export default function App() {
               </Container>
             }
           />
+          <Route path="/login" element={<AuthPage mode="login" />} />
+          <Route path="/register" element={<AuthPage mode="register" />} />
+          <Route
+            path="/members/*"
+            element={
+              !authChecked ? null : currentUser ? (
+                <MembersPortal user={currentUser} onSignOut={handleSignOut} />
+              ) : (
+                <Navigate to="/login" replace />
+              )
+            }
+          />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
 
@@ -1598,19 +1764,78 @@ export default function App() {
           fullWidth
         >
           <DialogTitle>
-            {authTab === "login" && "Sels Pitts, LLC Portal Login"}
+            {authTab === "login" &&
+              (isSignUpMode ? "Create Sels Pitts, LLC Account" : "Sels Pitts, LLC Portal Login")}
             {authTab === "free" && "Free Individual Testing Guides"}
             {authTab === "pro" && "Pro LMS Training & Support Products"}
           </DialogTitle>
           <DialogContent dividers>
             {authTab === "login" && (
-              <Stack spacing={2} sx={{ pt: 0.5 }}>
+              <Stack component="form" onSubmit={handleEmailAuth} spacing={2} sx={{ pt: 0.5 }}>
                 <Typography variant="body2" color="text.secondary">
-                  Sign in to access your saved free testing checklists or your enrolled Pro LMS
-                  compliance courses.
+                  {isSignUpMode
+                    ? "Create an account to access your saved checklists and Pro LMS compliance courses."
+                    : "Sign in to access your saved free testing checklists or your enrolled Pro LMS compliance courses."}
                 </Typography>
-                <TextField fullWidth size="small" label="Email Address" type="email" />
-                <TextField fullWidth size="small" label="Password" type="password" />
+                {authError && <Alert severity="error">{authError}</Alert>}
+                <TextField
+                  fullWidth
+                  required
+                  size="small"
+                  label="Email Address"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+                <TextField
+                  fullWidth
+                  required
+                  size="small"
+                  label="Password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+                <Button
+                  type="submit"
+                  fullWidth
+                  variant="contained"
+                  color="primary"
+                  disabled={authLoading}
+                >
+                  {isSignUpMode ? "Create Account" : "Sign In with Email"}
+                </Button>
+                <Button
+                  size="small"
+                  color="primary"
+                  onClick={() => {
+                    setIsSignUpMode((prev) => !prev);
+                    setAuthError("");
+                  }}
+                >
+                  {isSignUpMode
+                    ? "Already have an account? Sign In"
+                    : "Don't have an account? Create one"}
+                </Button>
+                <Divider>or</Divider>
+                <Button
+                  fullWidth
+                  variant="outlined"
+                  startIcon={<GoogleIcon />}
+                  disabled={authLoading}
+                  onClick={() => handleOAuthSignIn(googleProvider)}
+                >
+                  Continue with Google
+                </Button>
+                <Button
+                  fullWidth
+                  variant="outlined"
+                  startIcon={<GitHubIcon />}
+                  disabled={authLoading}
+                  onClick={() => handleOAuthSignIn(githubProvider)}
+                >
+                  Continue with GitHub
+                </Button>
               </Stack>
             )}
             {authTab === "free" && (
@@ -1630,18 +1855,45 @@ export default function App() {
                   Equip your team with accredited chain-of-custody training courses, specimen
                   collection SOP templates, and compliance support kits.
                 </Typography>
-                <Alert severity="info">
-                  Contact Sels Pitts, LLC or log in to enroll collectors and administrators in the
-                  Pro LMS workspace.
-                </Alert>
+                {currentUser ? (
+                  <Alert severity="success">
+                    Signed in as <strong>{currentUser.displayName || currentUser.email}</strong>.
+                    Your Pro LMS workspace access is active.
+                  </Alert>
+                ) : (
+                  <Alert severity="info">
+                    Sign in with Email, Google, or GitHub to access the Pro LMS workspace.
+                  </Alert>
+                )}
               </Stack>
             )}
           </DialogContent>
           <DialogActions sx={{ px: 3, py: 2 }}>
             <Button onClick={() => setAuthDialogOpen(false)}>Close</Button>
-            <Button variant="contained" color="primary" onClick={() => setAuthDialogOpen(false)}>
-              {authTab === "login" ? "Sign In" : "Continue"}
-            </Button>
+            {authTab === "pro" && currentUser && (
+              <Button
+                variant="contained"
+                color="primary"
+                onClick={() => {
+                  setAuthDialogOpen(false);
+                  navigate("/members");
+                }}
+              >
+                Go to Members Portal
+              </Button>
+            )}
+            {authTab === "pro" && !currentUser && (
+              <Button
+                variant="contained"
+                color="primary"
+                onClick={() => {
+                  setAuthDialogOpen(false);
+                  navigate("/login");
+                }}
+              >
+                Sign In to Pro LMS
+              </Button>
+            )}
           </DialogActions>
         </Dialog>
       </Box>
