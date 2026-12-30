@@ -79,7 +79,8 @@ import {
 import { auth, googleProvider, githubProvider } from "./firebase";
 import TestingServicesAccordion from "components/TestingServicesAccordion";
 import AuthPage from "components/AuthPage";
-import MembersPortal from "members/MembersPortal";
+import MembersPortal from "pages/MembersPortal";
+import { getScenarioRoutes } from "routes/scenarioRoutes";
 
 // ---------------------------------------------------------------------------
 // Material Design Theme Configuration for Sels Pitts, LLC
@@ -512,6 +513,26 @@ export default function App() {
   const [authDialogOpen, setAuthDialogOpen] = useState(false);
   const [authTab, setAuthTab] = useState("login"); // 'login' | 'free' | 'pro'
   const [selectedProviderModal, setSelectedProviderModal] = useState(null);
+  const [expandedAccordion, setExpandedAccordion] = useState(null);
+
+  const CATEGORY_TO_ACCORDION_ID = {
+    "DNA Testing": "dna-testing",
+    "DOT Collection": "dot-collection",
+    "Drug and Alcohol Testing": "drug-alcohol-testing",
+    "Non-Job Related Drug and Alcohol Testing": "non-job-related-testing",
+  };
+
+  const handleOpenAccordionCategory = (category) => {
+    const targetId = CATEGORY_TO_ACCORDION_ID[category];
+    if (!targetId) return;
+    setExpandedAccordion(targetId);
+    setTimeout(() => {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }, 50);
+  };
 
   // Firebase Auth States
   const [currentUser, setCurrentUser] = useState(null);
@@ -1015,23 +1036,23 @@ export default function App() {
                             Available Testing Categories
                           </Typography>
                           <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-                            Select any category below to filter the public directory immediately:
+                            Select any category below to find information on test in a category
                           </Typography>
                           <Stack spacing={1}>
                             {SERVICE_CATEGORIES.slice(1).map((category) => {
                               const badge = getServiceBadgeProps(category);
+                              const accordionId = CATEGORY_TO_ACCORDION_ID[category];
                               return (
                                 <Button
                                   key={category}
                                   fullWidth
-                                  variant={selectedService === category ? "contained" : "outlined"}
+                                  variant={
+                                    expandedAccordion === accordionId ? "contained" : "outlined"
+                                  }
                                   color="primary"
                                   size="small"
                                   startIcon={badge.icon}
-                                  onClick={() => {
-                                    setSelectedService(category);
-                                    goToDirectory();
-                                  }}
+                                  onClick={() => handleOpenAccordionCategory(category)}
                                   sx={{
                                     justifyContent: "flex-start",
                                     textAlign: "left",
@@ -1241,7 +1262,12 @@ export default function App() {
                     </Grid>
                   </Container>
                 </Box>
-                <TestingServicesAccordion />
+                <TestingServicesAccordion
+                  expandedCategory={expandedAccordion}
+                  onToggleCategory={(id) =>
+                    setExpandedAccordion((prev) => (prev === id ? null : id))
+                  }
+                />
               </>
             }
           />
@@ -1638,6 +1664,7 @@ export default function App() {
           />
           <Route path="/login" element={<AuthPage mode="login" />} />
           <Route path="/register" element={<AuthPage mode="register" />} />
+          {getScenarioRoutes({ authChecked, currentUser })}
           <Route
             path="/members/*"
             element={

@@ -1,4 +1,5 @@
 import React from "react";
+import PropTypes from "prop-types";
 import {
   Accordion,
   AccordionSummary,
@@ -414,7 +415,7 @@ const TESTING_CATEGORIES_ACCORDION = [
   },
 ];
 
-export default function TestingServicesAccordion() {
+export default function TestingServicesAccordion({ expandedCategory, onToggleCategory }) {
   return (
     <Box
       sx={{
@@ -436,13 +437,16 @@ export default function TestingServicesAccordion() {
         </Box>
 
         <Stack spacing={2}>
-          {TESTING_CATEGORIES_ACCORDION.map((category, index) => (
+          {TESTING_CATEGORIES_ACCORDION.map((category) => (
             <Accordion
               key={category.id}
-              defaultExpanded={index === 0}
+              id={category.id}
+              expanded={expandedCategory === category.id}
+              onChange={() => onToggleCategory(category.id)}
               disableGutters
               elevation={1}
               sx={{
+                scrollMarginTop: "84px",
                 border: "1px solid",
                 borderColor: "divider",
                 borderRadius: "10px !important",
@@ -552,3 +556,12 @@ export default function TestingServicesAccordion() {
     </Box>
   );
 }
+
+TestingServicesAccordion.propTypes = {
+  expandedCategory: PropTypes.string,
+  onToggleCategory: PropTypes.func.isRequired,
+};
+
+TestingServicesAccordion.defaultProps = {
+  expandedCategory: null,
+};
