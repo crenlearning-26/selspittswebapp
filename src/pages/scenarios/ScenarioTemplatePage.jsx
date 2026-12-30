@@ -82,8 +82,11 @@ export default function ScenarioTemplatePage({ scenario }) {
         <Stack spacing={4}>
           <Alert severity="info" icon={<InfoOutlinedIcon />}>
             <Typography variant="body2">
-              <strong>Disclaimer:</strong> Sels-Pitts, LLC is not an accrediting organization. These
-              scenarios are for personal development, information, and test prep.
+              <strong>Disclaimer:</strong> Sels-Pitts, LLC is not an accredited institution or
+              accrediting organization. While these lessons are compiled from verifiable sources,
+              all instructional materials and quizzes are intended exclusively for informational,
+              personal enrichment, and exam-preparation purposes, and do not confer formal academic
+              credit or professional certification.
             </Typography>
           </Alert>
 

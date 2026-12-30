@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import { useNavigate } from "react-router-dom";
 import {
@@ -28,11 +28,18 @@ import {
   RadioGroup,
   Stack,
   Tab,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
   Tabs,
   Typography,
 } from "@mui/material";
 import {
   ArrowBack as ArrowBackIcon,
+  ArrowForward as ArrowForwardIcon,
   AssignmentTurnedIn as AssignmentTurnedInIcon,
   Biotech as BiotechIcon,
   CheckCircle as CheckCircleIcon,
@@ -61,6 +68,22 @@ import { DRUG_ALCOHOL_LESSONS } from "./data/drugAlcoholLessons";
 import { NON_JOB_LESSONS } from "./data/nonJobLessons";
 import { SOP_KITS } from "./data/sopKits";
 import { TEN_TEST_SCENARIOS } from "../data/tenTestScenarios";
+import { INITIAL_DIRECTORY_DATA } from "../App";
+import {
+  buildSubjectQuestionPool,
+  drawFiveQuestionsWithRotation,
+  loadTopicStats,
+  recordTopicQuizScore,
+  syncMemberProgress,
+} from "./utils/quizEngine";
+import TrackScoreGraphs from "../components/TrackScoreGraphs";
+
+const SCENARIO_BADGE_COLORS = {
+  DNA: { bgcolor: "#1565C0", color: "#FFFFFF" }, // Blue
+  DOT: { bgcolor: "#2E7D32", color: "#FFFFFF" }, // Green
+  "Drug and Alcohol": { bgcolor: "#D32F2F", color: "#FFFFFF" }, // Red
+  "Non-Job": { bgcolor: "#ED6C02", color: "#FFFFFF" }, // Orange
+};
 
 const CERTIFICATION_TRACKS = [
   {
@@ -99,7 +122,7 @@ const CERTIFICATION_TRACKS = [
 
 export default function MembersPortal({ user, onSignOut }) {
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState(1);
+  const [activeTab, setActiveTab] = useState(0);
 
   // Course & Quiz state
   const [selectedTrackId, setSelectedTrackId] = useState(null);
@@ -108,8 +131,27 @@ export default function MembersPortal({ user, onSignOut }) {
   const [quizSubmitted, setQuizSubmitted] = useState({});
   const [completedLessons, setCompletedLessons] = useState({});
 
-  // SOP Audit Checklist state
+  // Subject Area 15-Question Pool (5 random at a time) & Running Score Record
+  const [topicStats, setTopicStats] = useState(() => loadTopicStats(user?.uid));
+  const [topicQuizTrackId, setTopicQuizTrackId] = useState(null);
+  const [topicQuizQuestions, setTopicQuizQuestions] = useState([]);
+  const [topicQuizAnswers, setTopicQuizAnswers] = useState({});
+  const [topicQuizSubmitted, setTopicQuizSubmitted] = useState(false);
+
+  // SOP Audit Checklist & Section Navigation state
   const [checkedAuditItems, setCheckedAuditItems] = useState({});
+  const [expandedSopId, setExpandedSopId] = useState("testing-sites-directory");
+  const [scenarioTrackFilter, setScenarioTrackFilter] = useState("All");
+
+  const handleJumpToSopSection = (sectionId) => {
+    setExpandedSopId(sectionId);
+    setTimeout(() => {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }, 60);
+  };
 
   const displayName = user?.displayName || user?.email || "Member";
 
@@ -119,10 +161,45 @@ export default function MembersPortal({ user, onSignOut }) {
   const totalLessons = CERTIFICATION_TRACKS.reduce((sum, t) => sum + t.lessons.length, 0);
   const totalCompleted = Object.keys(completedLessons).filter((k) => completedLessons[k]).length;
 
+  useEffect(() => {
+    if (user?.uid) {
+      syncMemberProgress({ user, topicStats, completedLessonsCount: totalCompleted });
+    }
+  }, [user, topicStats, totalCompleted]);
+
   const handleOpenTrack = (trackId) => {
+    setTopicQuizTrackId(null);
     setSelectedTrackId(trackId);
     setSelectedLessonIndex(0);
     setActiveTab(1);
+  };
+
+  const handleStartTopicQuiz = (trackId) => {
+    const track = CERTIFICATION_TRACKS.find((t) => t.id === trackId);
+    if (!track) return;
+    const pool = buildSubjectQuestionPool(track);
+    const fiveQuestions = drawFiveQuestionsWithRotation(pool, user?.uid);
+    setSelectedTrackId(null);
+    setTopicQuizTrackId(trackId);
+    setTopicQuizQuestions(fiveQuestions);
+    setTopicQuizAnswers({});
+    setTopicQuizSubmitted(false);
+    setActiveTab(1);
+  };
+
+  const handleSelectTopicAnswer = (qIdx, optionIdx) => {
+    setTopicQuizAnswers((prev) => ({ ...prev, [qIdx]: optionIdx }));
+  };
+
+  const handleSubmitTopicQuiz = () => {
+    if (!topicQuizTrackId || topicQuizQuestions.length === 0) return;
+    const correctCount = topicQuizQuestions.filter(
+      (q, idx) => topicQuizAnswers[idx] === q.correctIndex
+    ).length;
+    const scorePct = Math.round((correctCount / topicQuizQuestions.length) * 100);
+    const updated = recordTopicQuizScore(user?.uid, topicQuizTrackId, scorePct);
+    setTopicStats(updated);
+    setTopicQuizSubmitted(true);
   };
 
   const handleSelectAnswer = (lessonId, questionIdx, optionIdx) => {
@@ -138,6 +215,14 @@ export default function MembersPortal({ user, onSignOut }) {
   const handleSubmitQuiz = (lesson) => {
     setQuizSubmitted((prev) => ({ ...prev, [lesson.id]: true }));
     setCompletedLessons((prev) => ({ ...prev, [lesson.id]: true }));
+    if (activeTrack && Array.isArray(lesson.quiz) && lesson.quiz.length > 0) {
+      const correctCount = lesson.quiz.filter(
+        (q, idx) => quizAnswers[lesson.id]?.[idx] === q.correctIndex
+      ).length;
+      const scorePct = Math.round((correctCount / lesson.quiz.length) * 100);
+      const updated = recordTopicQuizScore(user?.uid, activeTrack.id, scorePct);
+      setTopicStats(updated);
+    }
   };
 
   const handleResetQuiz = (lessonId) => {
@@ -268,7 +353,7 @@ export default function MembersPortal({ user, onSignOut }) {
             <Tab
               icon={<BiotechIcon fontSize="small" />}
               iconPosition="start"
-              label="10 Test Scenarios"
+              label={`${TEN_TEST_SCENARIOS.length} Test Scenarios`}
             />
             <Tab
               icon={<DescriptionIcon fontSize="small" />}
@@ -293,9 +378,11 @@ export default function MembersPortal({ user, onSignOut }) {
           }}
         >
           <Typography variant="body2">
-            <strong>Disclaimer:</strong> Sels-Pitts, LLC is not an accrediting organization. These
-            lessons are developed from verifiable sources and the quizzes exist as a means of
-            personal development, information and test prep.
+            <strong>Disclaimer:</strong> Sels-Pitts, LLC is not an accredited institution or
+            accrediting organization. While these lessons are compiled from verifiable sources, all
+            instructional materials and quizzes are intended exclusively for informational, personal
+            enrichment, and exam-preparation purposes, and do not confer formal academic credit or
+            professional certification.
           </Typography>
         </Alert>
 
@@ -346,6 +433,8 @@ export default function MembersPortal({ user, onSignOut }) {
               ))}
             </Grid>
 
+            <TrackScoreGraphs topicStats={topicStats} />
+
             <Paper
               elevation={1}
               sx={{ p: 3, border: "1px solid", borderColor: "divider", borderRadius: 2 }}
@@ -380,11 +469,12 @@ export default function MembersPortal({ user, onSignOut }) {
         )}
 
         {/* TAB 1: PRO LMS COURSES */}
-        {activeTab === 1 && !activeTrack && (
+        {activeTab === 1 && !activeTrack && !topicQuizTrackId && (
           <Grid container spacing={3}>
             {CERTIFICATION_TRACKS.map((track) => {
               const pct = getTrackProgress(track);
               const doneCount = track.lessons.filter((l) => completedLessons[l.id]).length;
+              const stats = topicStats[track.id];
               return (
                 <Grid item xs={12} md={6} key={track.id}>
                   <Card
@@ -438,8 +528,57 @@ export default function MembersPortal({ user, onSignOut }) {
                           sx={{ height: 8, borderRadius: 4 }}
                         />
                       </Box>
+
+                      {/* Running Record per Topic Area: Average, High, Low */}
+                      <Box
+                        sx={{
+                          mt: 2,
+                          p: 1.5,
+                          borderRadius: 1.5,
+                          bgcolor: "#F8FAFC",
+                          border: "1px solid",
+                          borderColor: "divider",
+                        }}
+                      >
+                        <Typography
+                          variant="caption"
+                          fontWeight={700}
+                          color="primary.main"
+                          sx={{ display: "block", mb: 0.75 }}
+                        >
+                          Topic Quiz Record (15-Question Pool &bull; 5 Drawn Randomly)
+                        </Typography>
+                        <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+                          <Chip
+                            size="small"
+                            label={`Avg: ${stats ? `${stats.averageScore}%` : "—"}`}
+                            color="primary"
+                            variant="outlined"
+                            sx={{ fontWeight: 700 }}
+                          />
+                          <Chip
+                            size="small"
+                            label={`High: ${stats ? `${stats.highScore}%` : "—"}`}
+                            color="secondary"
+                            variant="outlined"
+                            sx={{ fontWeight: 700 }}
+                          />
+                          <Chip
+                            size="small"
+                            label={`Low: ${stats ? `${stats.lowScore}%` : "—"}`}
+                            color="default"
+                            variant="outlined"
+                            sx={{ fontWeight: 700 }}
+                          />
+                          <Chip
+                            size="small"
+                            label={`Attempts: ${stats ? stats.attempts : 0}`}
+                            variant="outlined"
+                          />
+                        </Stack>
+                      </Box>
                     </CardContent>
-                    <CardActions sx={{ px: 3, pb: 3, pt: 0 }}>
+                    <CardActions sx={{ px: 3, pb: 3, pt: 0, gap: 1.5 }}>
                       <Button
                         fullWidth
                         variant="contained"
@@ -447,7 +586,16 @@ export default function MembersPortal({ user, onSignOut }) {
                         startIcon={<PlayArrowIcon />}
                         onClick={() => handleOpenTrack(track.id)}
                       >
-                        Open 10 Lessons &amp; Quizzes
+                        Open 10 Lessons
+                      </Button>
+                      <Button
+                        fullWidth
+                        variant="outlined"
+                        color="secondary"
+                        startIcon={<QuizIcon />}
+                        onClick={() => handleStartTopicQuiz(track.id)}
+                      >
+                        Topic Quiz (5 of 15)
                       </Button>
                     </CardActions>
                   </Card>
@@ -456,6 +604,201 @@ export default function MembersPortal({ user, onSignOut }) {
             })}
           </Grid>
         )}
+
+        {/* TAB 1 (DRILL-DOWN): TOPIC AREA QUIZ (5 RANDOM FROM 15, 3-ROTATION ANSWERS) */}
+        {activeTab === 1 &&
+          topicQuizTrackId &&
+          (() => {
+            const quizTrack = CERTIFICATION_TRACKS.find((t) => t.id === topicQuizTrackId);
+            const stats = topicStats[topicQuizTrackId];
+            const correctCount = topicQuizQuestions.filter(
+              (q, idx) => topicQuizAnswers[idx] === q.correctIndex
+            ).length;
+
+            return (
+              <Box>
+                <Stack
+                  direction={{ xs: "column", sm: "row" }}
+                  justifyContent="space-between"
+                  alignItems={{ xs: "flex-start", sm: "center" }}
+                  spacing={1.5}
+                  sx={{ mb: 2.5 }}
+                >
+                  <Button
+                    variant="text"
+                    startIcon={<ArrowBackIcon />}
+                    onClick={() => setTopicQuizTrackId(null)}
+                  >
+                    All Certification Tracks
+                  </Button>
+                  {quizTrack && (
+                    <Chip
+                      icon={quizTrack.icon}
+                      label={`${quizTrack.title} — 5 of 15 Random Quiz`}
+                      color={quizTrack.color}
+                      sx={{ fontWeight: 700 }}
+                    />
+                  )}
+                </Stack>
+
+                {/* Running Score Record Banner */}
+                <Paper
+                  elevation={1}
+                  sx={{
+                    p: 2.5,
+                    mb: 3,
+                    borderRadius: 2,
+                    border: "1px solid",
+                    borderColor: "divider",
+                  }}
+                >
+                  <Stack
+                    direction={{ xs: "column", md: "row" }}
+                    justifyContent="space-between"
+                    alignItems={{ xs: "flex-start", md: "center" }}
+                    spacing={2}
+                  >
+                    <Box>
+                      <Typography variant="subtitle1" fontWeight={700} color="primary.main">
+                        Running Score Record — {quizTrack?.title}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary">
+                        Each attempt draws 5 random questions from the 15-question pool and rotates
+                        answer choices so they never repeat in the same order for 3 rotations.
+                      </Typography>
+                    </Box>
+                    <Stack direction="row" spacing={1.25} flexWrap="wrap" useFlexGap>
+                      <Chip
+                        label={`Average: ${stats ? `${stats.averageScore}%` : "—"}`}
+                        color="primary"
+                        sx={{ fontWeight: 700 }}
+                      />
+                      <Chip
+                        label={`High: ${stats ? `${stats.highScore}%` : "—"}`}
+                        color="secondary"
+                        sx={{ fontWeight: 700 }}
+                      />
+                      <Chip
+                        label={`Low: ${stats ? `${stats.lowScore}%` : "—"}`}
+                        variant="outlined"
+                        sx={{ fontWeight: 700 }}
+                      />
+                      <Chip label={`Attempts: ${stats ? stats.attempts : 0}`} variant="outlined" />
+                    </Stack>
+                  </Stack>
+                </Paper>
+
+                <Paper
+                  elevation={2}
+                  sx={{
+                    p: { xs: 2.5, md: 3.5 },
+                    borderRadius: 2,
+                    border: "1px solid",
+                    borderColor: "divider",
+                  }}
+                >
+                  <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 2 }}>
+                    <QuizIcon color="primary" />
+                    <Typography variant="h6" fontWeight={700}>
+                      Topic Assessment (5 Random Questions from 15-Question Pool)
+                    </Typography>
+                  </Stack>
+
+                  <Stack spacing={3}>
+                    {topicQuizQuestions.map((q, qIdx) => {
+                      const selectedOpt = topicQuizAnswers[qIdx];
+                      const isCorrect = selectedOpt === q.correctIndex;
+                      return (
+                        <Box
+                          key={q.id}
+                          sx={{
+                            p: 2,
+                            borderRadius: 2,
+                            bgcolor: "#F8FAFC",
+                            border: "1px solid",
+                            borderColor: topicQuizSubmitted
+                              ? isCorrect
+                                ? "secondary.main"
+                                : "error.main"
+                              : "divider",
+                          }}
+                        >
+                          <Typography variant="caption" color="text.secondary" fontWeight={600}>
+                            Topic: {q.lessonTitle}
+                          </Typography>
+                          <Typography variant="subtitle2" fontWeight={700} gutterBottom>
+                            Q{qIdx + 1}. {q.question}
+                          </Typography>
+                          <RadioGroup
+                            value={selectedOpt !== undefined ? String(selectedOpt) : ""}
+                            onChange={(e) => handleSelectTopicAnswer(qIdx, Number(e.target.value))}
+                          >
+                            {q.options.map((opt, optIdx) => (
+                              <FormControlLabel
+                                key={opt}
+                                value={String(optIdx)}
+                                disabled={topicQuizSubmitted}
+                                control={<Radio size="small" />}
+                                label={<Typography variant="body2">{opt}</Typography>}
+                              />
+                            ))}
+                          </RadioGroup>
+                          {topicQuizSubmitted && (
+                            <Typography
+                              variant="caption"
+                              fontWeight={700}
+                              color={isCorrect ? "secondary.main" : "error.main"}
+                              sx={{ display: "block", mt: 1 }}
+                            >
+                              {isCorrect
+                                ? "Correct!"
+                                : `Incorrect. Correct answer: ${q.options[q.correctIndex]}`}
+                            </Typography>
+                          )}
+                        </Box>
+                      );
+                    })}
+                  </Stack>
+
+                  <Stack
+                    direction={{ xs: "column", sm: "row" }}
+                    spacing={2}
+                    justifyContent="space-between"
+                    alignItems={{ xs: "stretch", sm: "center" }}
+                    sx={{ mt: 3 }}
+                  >
+                    {!topicQuizSubmitted ? (
+                      <Button variant="contained" color="primary" onClick={handleSubmitTopicQuiz}>
+                        Submit 5-Question Quiz
+                      </Button>
+                    ) : (
+                      <>
+                        <Chip
+                          color="secondary"
+                          label={`Score: ${correctCount} / ${
+                            topicQuizQuestions.length
+                          } (${Math.round((correctCount / topicQuizQuestions.length) * 100)}%)`}
+                          sx={{ fontWeight: 700 }}
+                        />
+                        <Stack direction="row" spacing={1.5}>
+                          <Button
+                            variant="contained"
+                            color="secondary"
+                            onClick={() => handleStartTopicQuiz(topicQuizTrackId)}
+                          >
+                            Draw New 5 Questions (Rotate Answers)
+                          </Button>
+                          <Button variant="outlined" onClick={() => setTopicQuizTrackId(null)}>
+                            Back to Subject Areas
+                          </Button>
+                        </Stack>
+                      </>
+                    )}
+                  </Stack>
+                </Paper>
+              </Box>
+            );
+          })()}
 
         {/* TAB 1 (DRILL-DOWN): LESSON & QUIZ VIEW */}
         {activeTab === 1 && activeTrack && activeLesson && (
@@ -747,54 +1090,96 @@ export default function MembersPortal({ user, onSignOut }) {
           </Box>
         )}
 
-        {/* TAB 2: 10 TEST SCENARIOS */}
+        {/* TAB 2: 25 TEST SCENARIOS */}
         {activeTab === 2 && (
           <Box>
             <Box sx={{ mb: 3 }}>
               <Typography variant="h5" fontWeight={700} color="primary.main" gutterBottom>
-                10 Real-World Test Scenarios
+                {TEN_TEST_SCENARIOS.length} Real-World Test Scenarios
               </Typography>
-              <Typography variant="body2" color="text.secondary">
-                Explore all 10 testing categories with provocative, reassuring case studies.
+              <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                Explore all {TEN_TEST_SCENARIOS.length} real-world case studies across DNA, DOT,
+                Drug &amp; Alcohol, and Non-Job tracks.
               </Typography>
+              <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+                {["All", "DNA", "DOT", "Drug and Alcohol", "Non-Job"].map((trackKey) => {
+                  const count =
+                    trackKey === "All"
+                      ? TEN_TEST_SCENARIOS.length
+                      : TEN_TEST_SCENARIOS.filter((s) => s.track === trackKey).length;
+                  const isSelected = scenarioTrackFilter === trackKey;
+                  const badgeStyle = SCENARIO_BADGE_COLORS[trackKey];
+                  return (
+                    <Chip
+                      key={trackKey}
+                      clickable
+                      label={`${trackKey} (${count})`}
+                      onClick={() => setScenarioTrackFilter(trackKey)}
+                      variant={isSelected ? "filled" : "outlined"}
+                      sx={{
+                        fontWeight: 700,
+                        ...(isSelected && badgeStyle
+                          ? badgeStyle
+                          : badgeStyle
+                          ? { borderColor: badgeStyle.bgcolor, color: badgeStyle.bgcolor }
+                          : {}),
+                      }}
+                    />
+                  );
+                })}
+              </Stack>
             </Box>
             <Grid container spacing={2.5}>
-              {TEN_TEST_SCENARIOS.map((item) => (
-                <Grid item xs={12} sm={6} md={4} key={item.id}>
-                  <Card
-                    elevation={2}
-                    sx={{ height: "100%", display: "flex", flexDirection: "column" }}
-                  >
-                    <CardContent sx={{ flexGrow: 1 }}>
-                      <Chip
-                        label={`#${item.order} • ${item.badge}`}
-                        size="small"
-                        color="primary"
-                        sx={{ mb: 1 }}
-                      />
-                      <Typography variant="h6" fontWeight={700} gutterBottom>
-                        {item.title}
-                      </Typography>
-                      <Typography variant="subtitle2" color="secondary.main" gutterBottom>
-                        {item.hookTitle}
-                      </Typography>
-                      <Typography variant="body2" color="text.secondary">
-                        {item.calmFearTakeaway}
-                      </Typography>
-                    </CardContent>
-                    <CardActions sx={{ px: 2.5, pb: 2.5 }}>
-                      <Button
-                        fullWidth
-                        variant="contained"
-                        color="secondary"
-                        onClick={() => navigate(item.route)}
-                      >
-                        Open Real-World Scenario
-                      </Button>
-                    </CardActions>
-                  </Card>
-                </Grid>
-              ))}
+              {TEN_TEST_SCENARIOS.filter(
+                (item) => scenarioTrackFilter === "All" || item.track === scenarioTrackFilter
+              ).map((item) => {
+                const badgeColors = SCENARIO_BADGE_COLORS[item.track] || {
+                  bgcolor: "#0F3D5E",
+                  color: "#FFFFFF",
+                };
+                return (
+                  <Grid item xs={12} sm={6} md={4} key={item.id}>
+                    <Card
+                      elevation={2}
+                      sx={{ height: "100%", display: "flex", flexDirection: "column" }}
+                    >
+                      <CardContent sx={{ flexGrow: 1 }}>
+                        <Chip
+                          label={`#${item.order} • ${item.track} • ${item.badge.replace(
+                            /^Scenario \d+ • /,
+                            ""
+                          )}`}
+                          size="small"
+                          sx={{
+                            mb: 1,
+                            fontWeight: 700,
+                            ...badgeColors,
+                          }}
+                        />
+                        <Typography variant="h6" fontWeight={700} gutterBottom>
+                          {item.title}
+                        </Typography>
+                        <Typography variant="subtitle2" color="secondary.main" gutterBottom>
+                          {item.hookTitle}
+                        </Typography>
+                        <Typography variant="body2" color="text.secondary">
+                          {item.calmFearTakeaway}
+                        </Typography>
+                      </CardContent>
+                      <CardActions sx={{ px: 2.5, pb: 2.5 }}>
+                        <Button
+                          fullWidth
+                          variant="contained"
+                          color="secondary"
+                          onClick={() => navigate(item.route)}
+                        >
+                          Open Real-World Scenario
+                        </Button>
+                      </CardActions>
+                    </Card>
+                  </Grid>
+                );
+              })}
             </Grid>
           </Box>
         )}
@@ -822,7 +1207,7 @@ export default function MembersPortal({ user, onSignOut }) {
               </Button>
             </Stack>
 
-            {/* Separate Downloadable PDF Documents */}
+            {/* Quick Section Navigation (Testing Sites, Requirements & Details) */}
             <Paper
               elevation={1}
               sx={{
@@ -834,49 +1219,210 @@ export default function MembersPortal({ user, onSignOut }) {
               }}
             >
               <Typography variant="subtitle1" fontWeight={700} color="primary.main" gutterBottom>
-                Separate PDF Documents (Testing Sites, Requirements &amp; Details)
+                Testing Sites, Requirements &amp; Details Sections
+              </Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+                Select a section below to jump directly to its on-page details, checklist, and
+                matching PDF download.
               </Typography>
               <Grid container spacing={1.5} sx={{ mt: 0.5 }}>
                 <Grid item xs={12} sm={6} md={4}>
                   <Button
                     fullWidth
-                    variant="contained"
+                    variant={expandedSopId === "testing-sites-directory" ? "contained" : "outlined"}
                     color="primary"
-                    startIcon={<DownloadIcon />}
-                    component="a"
-                    href="/pdfs/testing-sites-directory.pdf"
-                    download="Sels-Pitts-Testing-Sites-Directory.pdf"
-                    sx={{ justifyContent: "flex-start", textAlign: "left" }}
+                    endIcon={<ArrowForwardIcon />}
+                    onClick={() => handleJumpToSopSection("testing-sites-directory")}
+                    sx={{ justifyContent: "space-between", textAlign: "left" }}
                   >
-                    Testing Sites Directory (PDF)
+                    Testing Sites Directory
                   </Button>
                 </Grid>
                 {SOP_KITS.map((kit) => (
-                  <Grid item xs={12} sm={6} md={4} key={`${kit.id}-pdf`}>
+                  <Grid item xs={12} sm={6} md={4} key={`${kit.id}-jump`}>
                     <Button
                       fullWidth
-                      variant="outlined"
+                      variant={expandedSopId === kit.id ? "contained" : "outlined"}
                       color="secondary"
-                      startIcon={<DownloadIcon />}
-                      component="a"
-                      href={kit.pdfHref}
-                      download={kit.pdfFilename}
-                      sx={{ justifyContent: "flex-start", textAlign: "left" }}
+                      endIcon={<ArrowForwardIcon />}
+                      onClick={() => handleJumpToSopSection(kit.id)}
+                      sx={{ justifyContent: "space-between", textAlign: "left" }}
                     >
-                      {kit.category} Requirements (PDF)
+                      {kit.category} Requirements
                     </Button>
                   </Grid>
                 ))}
               </Grid>
             </Paper>
 
-            {SOP_KITS.map((kit, idx) => (
+            {/* Testing Sites Directory Section */}
+            <Accordion
+              id="testing-sites-directory"
+              expanded={expandedSopId === "testing-sites-directory"}
+              onChange={() =>
+                setExpandedSopId((prev) =>
+                  prev === "testing-sites-directory" ? null : "testing-sites-directory"
+                )
+              }
+              disableGutters
+              elevation={1}
+              sx={{
+                scrollMarginTop: "84px",
+                border: "1px solid",
+                borderColor: "divider",
+                borderRadius: "10px !important",
+                overflow: "hidden",
+                "&:before": { display: "none" },
+              }}
+            >
+              <AccordionSummary expandIcon={<ExpandMoreIcon color="primary" />}>
+                <Stack
+                  direction="row"
+                  spacing={1.5}
+                  alignItems="center"
+                  flexWrap="wrap"
+                  sx={{ width: "100%", pr: 2 }}
+                >
+                  <Chip label="Directory" size="small" color="primary" sx={{ fontWeight: 700 }} />
+                  <Typography variant="subtitle1" fontWeight={700} color="primary.main">
+                    Testing Sites Directory &amp; Provider Reference
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary" sx={{ ml: "auto" }}>
+                    DIR-2026.1
+                  </Typography>
+                </Stack>
+              </AccordionSummary>
+              <AccordionDetails sx={{ bgcolor: "#F8FAFC", p: { xs: 2, md: 3 } }}>
+                <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                  Complete chain-of-custody testing provider directory listing service category,
+                  provider name, scope description, phone number, and state.
+                </Typography>
+                <Box sx={{ mb: 2.5 }}>
+                  <Button
+                    size="small"
+                    variant="outlined"
+                    color="primary"
+                    startIcon={<DownloadIcon />}
+                    component="a"
+                    href="/pdfs/testing-sites-directory.pdf"
+                    download="Sels-Pitts-Testing-Sites-Directory.pdf"
+                  >
+                    Download Testing Sites Directory PDF
+                  </Button>
+                </Box>
+                <Stack spacing={2.5}>
+                  {Object.entries(
+                    [...INITIAL_DIRECTORY_DATA]
+                      .sort(
+                        (a, b) =>
+                          a.state.localeCompare(b.state) ||
+                          a.city.localeCompare(b.city) ||
+                          a.provider.localeCompare(b.provider)
+                      )
+                      .reduce((groups, row) => {
+                        if (!groups[row.state]) {
+                          groups[row.state] = [];
+                        }
+                        groups[row.state].push(row);
+                        return groups;
+                      }, {})
+                  ).map(([stateName, clinics]) => (
+                    <Paper
+                      key={stateName}
+                      elevation={0}
+                      sx={{
+                        border: "1px solid",
+                        borderColor: "divider",
+                        borderRadius: 2,
+                        overflow: "hidden",
+                        bgcolor: "#FFFFFF",
+                      }}
+                    >
+                      <Box
+                        sx={{
+                          px: 2,
+                          py: 1.25,
+                          bgcolor: "#0F3D5E",
+                          color: "#FFFFFF",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                        }}
+                      >
+                        <Typography variant="subtitle2" fontWeight={700}>
+                          {stateName}
+                        </Typography>
+                        <Chip
+                          label={`${clinics.length} ${clinics.length === 1 ? "Clinic" : "Clinics"}`}
+                          size="small"
+                          sx={{
+                            bgcolor: "rgba(255,255,255,0.18)",
+                            color: "#FFFFFF",
+                            fontWeight: 600,
+                            height: 22,
+                          }}
+                        />
+                      </Box>
+                      <TableContainer>
+                        <Table size="small">
+                          <TableHead>
+                            <TableRow sx={{ bgcolor: "#EDF2F7" }}>
+                              <TableCell
+                                sx={{ fontWeight: 700, color: "primary.main", width: "16%" }}
+                              >
+                                City
+                              </TableCell>
+                              <TableCell
+                                sx={{ fontWeight: 700, color: "primary.main", width: "26%" }}
+                              >
+                                Clinic / Provider
+                              </TableCell>
+                              <TableCell
+                                sx={{ fontWeight: 700, color: "primary.main", width: "20%" }}
+                              >
+                                Service
+                              </TableCell>
+                              <TableCell sx={{ fontWeight: 700, color: "primary.main" }}>
+                                Description
+                              </TableCell>
+                              <TableCell
+                                sx={{ fontWeight: 700, color: "primary.main", width: "14%" }}
+                              >
+                                Phone
+                              </TableCell>
+                            </TableRow>
+                          </TableHead>
+                          <TableBody>
+                            {clinics.map((row) => (
+                              <TableRow key={row.id} hover>
+                                <TableCell sx={{ fontWeight: 700, whiteSpace: "nowrap" }}>
+                                  {row.city}
+                                </TableCell>
+                                <TableCell sx={{ fontWeight: 600 }}>{row.provider}</TableCell>
+                                <TableCell sx={{ whiteSpace: "nowrap" }}>{row.service}</TableCell>
+                                <TableCell>{row.notes}</TableCell>
+                                <TableCell sx={{ whiteSpace: "nowrap" }}>{row.phone}</TableCell>
+                              </TableRow>
+                            ))}
+                          </TableBody>
+                        </Table>
+                      </TableContainer>
+                    </Paper>
+                  ))}
+                </Stack>
+              </AccordionDetails>
+            </Accordion>
+
+            {SOP_KITS.map((kit) => (
               <Accordion
                 key={kit.id}
-                defaultExpanded={idx === 0}
+                id={kit.id}
+                expanded={expandedSopId === kit.id}
+                onChange={() => setExpandedSopId((prev) => (prev === kit.id ? null : kit.id))}
                 disableGutters
                 elevation={1}
                 sx={{
+                  scrollMarginTop: "84px",
                   border: "1px solid",
                   borderColor: "divider",
                   borderRadius: "10px !important",

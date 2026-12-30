@@ -11,6 +11,8 @@ export const NON_JOB_LESSONS = [
       "Direct observation, randomized call-in schedules, and tamper-evident Forensic COC prevent donor substitution and predictable 'flushing' cycles.",
     scenario:
       "A DUI diversion participant is randomly selected via a color-code call-in system and must report for an observed EtG/urine screen before 4:00 PM with photo ID and case number.",
+    scenarioLink: "/members/scenarios/nj-1",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question: "Why do courts and probation departments require randomized testing schedules?",
@@ -72,6 +74,8 @@ export const NON_JOB_LESSONS = [
       "Witnessed collection, donor photograph on the COC, tamper-evident seals, and LC-MS/MS confirmation ensure family court admissibility.",
     scenario:
       "In a custody dispute, a judge orders both parents to complete a 90-day hair follicle drug screen and a PEth blood spot test within 48 hours to evaluate ongoing sobriety.",
+    scenarioLink: "/members/scenarios/nj-2",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question:
@@ -139,6 +143,8 @@ export const NON_JOB_LESSONS = [
       "Walk-in clinic collections with temperature checks and optional lab confirmation give families accurate, reliable answers without misinterpretation.",
     scenario:
       "An individual wants to verify their own clean status before applying for a safety-sensitive job, or a parent requests a confidential walk-in screen for a teenager.",
+    scenarioLink: "/members/scenarios/nj-3",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question: "What is the most common mistake parents make with DIY home urine drug kits?",
@@ -206,6 +212,8 @@ export const NON_JOB_LESSONS = [
       "24/7 skin-temperature, infrared-reflectance, and strap-tamper sensors detect any attempt to remove or block the bracelet while sampling perspiration every 30 minutes.",
     scenario:
       "A court orders a repeat DUI offender to wear a SCRAM CAM bracelet for 90 days; the device samples transdermal alcohol every 30 minutes and distinguishes environmental alcohol spills from real drinking curves.",
+    scenarioLink: "/members/scenarios/nj-4",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question: "How often does a SCRAM CAM ankle bracelet sample perspiration for alcohol?",
@@ -268,6 +276,8 @@ export const NON_JOB_LESSONS = [
       "Embedded camera facial recognition, GPS location stamping, and tamper-evident cellular transmission prevent another person from blowing into the device.",
     scenario:
       "Under a parenting-time agreement, a parent completes scheduled Soberlink tests at 7:00 AM, 3:00 PM, and 9:00 PM; results and verified photos are sent automatically to both attorneys.",
+    scenarioLink: "/members/scenarios/nj-5",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question:
@@ -335,6 +345,8 @@ export const NON_JOB_LESSONS = [
       "Verified consent forms, sealed COC specimens, and lab confirmation protect student-athletes and school districts.",
     scenario:
       "A private high school runs a random drug and PED screening program for varsity athletes, requiring signed parent consent at the start of the season and lab confirmation for any presumptive positive.",
+    scenarioLink: "/members/scenarios/nj-6",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question: "What is required before testing a minor student-athlete?",
@@ -397,6 +409,8 @@ export const NON_JOB_LESSONS = [
       "Observed/monitored intake checks, temperature verification, and lab confirmation for disputed results keep recovery housing safe and fair.",
     scenario:
       "A sober living house uses rapid 12-panel urine cups + EtG strips twice weekly; when a resident disputes a presumptive fentanyl positive, the house seals and ships the cup under COC for LC-MS/MS confirmation.",
+    scenarioLink: "/members/scenarios/nj-7",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question:
@@ -463,6 +477,8 @@ export const NON_JOB_LESSONS = [
       "Definitive LC-MS/MS quantification + metabolite profiling confirms the patient is actually taking their prescribed dose (not just crushing a pill into the cup—which lacks metabolites!).",
     scenario:
       "A pain-management patient's urine shows parent oxycodone with ZERO oxymorphone/noroxycodone metabolites—exposing 'pill shaving' (dropping part of a pill into the urine cup) to fake compliance.",
+    scenarioLink: "/members/scenarios/nj-8",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question: "What are the two goals of Pain Management compliance drug testing?",
@@ -529,6 +545,8 @@ export const NON_JOB_LESSONS = [
       "Selecting the proper matrix under witnessed COC ensures the evidence actually answers the court's or family's question.",
     scenario:
       "An attorney asks for a test to evaluate alcohol use over the past 3 weeks in a custody case: PEth blood spot (2–4 weeks) or SCRAM CAM (continuous) is selected instead of a single breathalyzer.",
+    scenarioLink: "/members/scenarios/nj-9",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question:
@@ -576,6 +594,8 @@ export const NON_JOB_LESSONS = [
       "End-to-end documented custody from donor ID check through lab accessioning proves the sample was never altered, substituted, or tampered with.",
     scenario:
       "During a custody hearing, opposing counsel challenges a positive hair test. Because the collector documented photo ID, witnessed the scalp cut, photographed the donor, and logged the courier tracking number on the COC, the judge admits the test.",
+    scenarioLink: "/members/scenarios/nj-10",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question: "What does an unbroken Chain of Custody prove in court?",

@@ -68,6 +68,7 @@ import {
   Google as GoogleIcon,
   GitHub as GitHubIcon,
   Logout as LogoutIcon,
+  AdminPanelSettings as AdminPanelSettingsIcon,
 } from "@mui/icons-material";
 import {
   onAuthStateChanged,
@@ -80,6 +81,8 @@ import { auth, googleProvider, githubProvider } from "./firebase";
 import TestingServicesAccordion from "components/TestingServicesAccordion";
 import AuthPage from "components/AuthPage";
 import MembersPortal from "pages/MembersPortal";
+import AdminDashboard from "admin/AdminDashboard";
+import { isAdminUser } from "admin/adminConfig";
 import { getScenarioRoutes } from "routes/scenarioRoutes";
 
 // ---------------------------------------------------------------------------
@@ -177,294 +180,330 @@ const SERVICE_CATEGORIES = [
   "Non-Job Related Drug and Alcohol Testing",
 ];
 
-const INITIAL_DIRECTORY_DATA = [
+export const INITIAL_DIRECTORY_DATA = [
   {
-    id: 1,
-    service: "DNA Testing",
-    provider: "Midwest Forensic & Paternity Diagnostics",
-    phone: "(312) 555-0148",
-    state: "IL",
-    notes: "AABB-accredited legal & informational chain-of-custody DNA collection.",
-  },
-  {
-    id: 2,
-    service: "DOT Collection",
-    provider: "Heartland Compliance & DOT Testing Center",
-    phone: "(312) 555-0192",
-    state: "IL",
-    notes: "FMCSA, FAA, and FTA certified urine & breath alcohol collectors.",
-  },
-  {
-    id: 3,
+    id: 34,
     service: "Drug and Alcohol Testing",
-    provider: "Apex Occupational Health & Screening",
-    phone: "(469) 555-0134",
-    state: "TX",
-    notes: "5-panel and 10-panel workplace screenings with MRO verification.",
+    provider: "Last Frontier Industrial & Aviation Testing",
+    city: "Anchorage",
+    phone: "(907) 555-0135",
+    state: "Alaska",
+    notes: "Remote-site DOT drug screens, breath alcohol testing, and federal chain of custody.",
   },
   {
-    id: 4,
-    service: "Non-Job Related Drug and Alcohol Testing",
-    provider: "Confidential Personal Lab Services",
-    phone: "(404) 555-0176",
-    state: "GA",
-    notes: "Court-admissible, family, and personal confidential toxicology panels.",
-  },
-  {
-    id: 5,
-    service: "DOT Collection",
-    provider: "Great Lakes Transport Screening Hub",
-    phone: "(614) 555-0119",
-    state: "OH",
-    notes: "24/7 post-accident and random DOT collection facility.",
-  },
-  {
-    id: 6,
+    id: 19,
     service: "DNA Testing",
-    provider: "Lone Star Lineage & Legal DNA",
-    phone: "(713) 555-0163",
-    state: "TX",
-    notes: "Immigration, court-ordered paternity, and sibling DNA chain of custody.",
+    provider: "Natural State Paternity & Legal Labs",
+    city: "Little Rock",
+    phone: "(501) 555-0158",
+    state: "Arkansas",
+    notes: "Child support DNA testing, grandparentage analysis, and court-ready documentation.",
   },
   {
-    id: 7,
-    service: "Drug and Alcohol Testing",
-    provider: "Peachtree Corporate Toxicology",
-    phone: "(404) 555-0181",
-    state: "GA",
-    notes: "Pre-employment urine, hair follicle, and breath alcohol testing.",
+    id: 15,
+    service: "DNA Testing",
+    provider: "Constitution State DNA Diagnostics",
+    city: "Hartford",
+    phone: "(860) 555-0163",
+    state: "Connecticut",
+    notes: "Legal kinship testing, estate inheritance verification, and witnessed buccal swabs.",
+  },
+  {
+    id: 31,
+    service: "DNA Testing",
+    provider: "First State Paternity & Forensic Lab",
+    city: "Wilmington",
+    phone: "(302) 555-0121",
+    state: "Delaware",
+    notes: "Legal paternity, estate inheritance DNA verification, and notary-witnessed swabs.",
   },
   {
     id: 8,
     service: "Non-Job Related Drug and Alcohol Testing",
     provider: "ClearPath Private Testing Clinic",
+    city: "Miami",
     phone: "(305) 555-0155",
-    state: "FL",
+    state: "Florida",
     notes: "Walk-in personal, probation, and legal custody testing without employer order.",
   },
   {
     id: 9,
     service: "DOT Collection",
     provider: "Sunshine State DOT & Maritime Collectors",
+    city: "Tampa",
     phone: "(813) 555-0127",
-    state: "FL",
+    state: "Florida",
     notes: "USCG and DOT-compliant specimen collection and chain-of-custody documentation.",
   },
   {
-    id: 10,
-    service: "DNA Testing",
-    provider: "Buckeye Genetic Chain-of-Custody Lab",
-    phone: "(216) 555-0190",
-    state: "OH",
-    notes: "Observed buccal swab collection with tamper-evident forensic sealing.",
-  },
-  {
-    id: 11,
+    id: 4,
     service: "Non-Job Related Drug and Alcohol Testing",
-    provider: "Prairie State Individual Wellness & Lab",
-    phone: "(630) 555-0141",
-    state: "IL",
-    notes: "Private individual panels with rapid screening and lab confirmation options.",
+    provider: "Confidential Personal Lab Services",
+    city: "Atlanta",
+    phone: "(404) 555-0176",
+    state: "Georgia",
+    notes: "Court-admissible, family, and personal confidential toxicology panels.",
   },
   {
-    id: 12,
+    id: 7,
     service: "Drug and Alcohol Testing",
-    provider: "Tri-State Workforce Screening Partners",
-    phone: "(201) 555-0168",
-    state: "NJ",
-    notes: "Full-service corporate drug-free workplace testing and consortium management.",
-  },
-  {
-    id: 13,
-    service: "DNA Testing",
-    provider: "Bluegrass Legal Genetics & Forensics",
-    phone: "(502) 555-0141",
-    state: "KY",
-    notes: "Court-admissible paternity, sibling, and immigration DNA chain of custody.",
-  },
-  {
-    id: 14,
-    service: "Drug and Alcohol Testing",
-    provider: "Sooner State Occupational Screening",
-    phone: "(405) 555-0182",
-    state: "OK",
-    notes: "DOT urine drug testing, breath alcohol analysis, and federal chain of custody.",
-  },
-  {
-    id: 15,
-    service: "DNA Testing",
-    provider: "Constitution State DNA Diagnostics",
-    phone: "(860) 555-0163",
-    state: "CT",
-    notes: "Legal kinship testing, estate inheritance verification, and witnessed buccal swabs.",
-  },
-  {
-    id: 16,
-    service: "Drug and Alcohol Testing",
-    provider: "Beehive Workplace & Legal Toxicology",
-    phone: "(801) 555-0194",
-    state: "UT",
-    notes: "Pre-employment 10-panel drug screens, MRO review, and post-accident testing.",
-  },
-  {
-    id: 17,
-    service: "DNA Testing",
-    provider: "Hawkeye Forensic & Lineage Services",
-    phone: "(515) 555-0132",
-    state: "IA",
-    notes: "USCIS immigration DNA petitions, prenatal paternity, and accredited sample transfers.",
-  },
-  {
-    id: 18,
-    service: "Drug and Alcohol Testing",
-    provider: "Silver State Compliance & Screening",
-    phone: "(702) 555-0173",
-    state: "NV",
-    notes: "Random consortium drug pools, hair follicle testing, and court-ordered monitoring.",
-  },
-  {
-    id: 19,
-    service: "DNA Testing",
-    provider: "Natural State Paternity & Legal Labs",
-    phone: "(501) 555-0158",
-    state: "AR",
-    notes: "Child support DNA testing, grandparentage analysis, and court-ready documentation.",
-  },
-  {
-    id: 20,
-    service: "Drug and Alcohol Testing",
-    provider: "Magnolia Mobile Drug & Alcohol Testing",
-    phone: "(601) 555-0125",
-    state: "MS",
-    notes: "On-site commercial driver screening, EtG alcohol testing, and rapid lab dispatch.",
-  },
-  {
-    id: 21,
-    service: "DNA Testing",
-    provider: "Sunflower Legal & Immigration DNA",
-    phone: "(316) 555-0184",
-    state: "KS",
-    notes: "Embassy-coordinated immigration DNA, legal maternity/paternity, and mobile collection.",
-  },
-  {
-    id: 22,
-    service: "Drug and Alcohol Testing",
-    provider: "Land of Enchantment Safety & Toxicology",
-    phone: "(505) 555-0147",
-    state: "NM",
-    notes: "DOT compliance drug panels, breathalyzer verification, and certified specimen sealing.",
-  },
-  {
-    id: 23,
-    service: "DNA Testing",
-    provider: "Cornhusker Forensic & Kinship Lab",
-    phone: "(402) 555-0191",
-    state: "NE",
-    notes: "Legal avuncular and sibling DNA profiling, notary-witnessed swabs, and lab transfers.",
-  },
-  {
-    id: 24,
-    service: "Drug and Alcohol Testing",
-    provider: "Gem State Workplace & Court Screening",
-    phone: "(208) 555-0116",
-    state: "ID",
-    notes: "Pre-employment drug screening, probation substance monitoring, and MRO services.",
-  },
-  {
-    id: 25,
-    service: "DNA Testing",
-    provider: "Mountain State Legal DNA Services",
-    phone: "(304) 555-0169",
-    state: "WV",
-    notes:
-      "Court-ordered paternity testing, inheritance verification, and accredited chain of custody.",
+    provider: "Peachtree Corporate Toxicology",
+    city: "Atlanta",
+    phone: "(404) 555-0181",
+    state: "Georgia",
+    notes: "Pre-employment urine, hair follicle, and breath alcohol testing.",
   },
   {
     id: 26,
     service: "Drug and Alcohol Testing",
     provider: "Aloha Maritime & Aviation Screening",
+    city: "Honolulu",
     phone: "(808) 555-0138",
-    state: "HI",
+    state: "Hawaii",
     notes: "FAA and DOT drug and alcohol testing, hair follicle panels, and mobile dispatch.",
   },
   {
-    id: 27,
+    id: 24,
+    service: "Drug and Alcohol Testing",
+    provider: "Gem State Workplace & Court Screening",
+    city: "Boise",
+    phone: "(208) 555-0116",
+    state: "Idaho",
+    notes: "Pre-employment drug screening, probation substance monitoring, and MRO services.",
+  },
+  {
+    id: 2,
+    service: "DOT Collection",
+    provider: "Heartland Compliance & DOT Testing Center",
+    city: "Chicago",
+    phone: "(312) 555-0192",
+    state: "Illinois",
+    notes: "FMCSA, FAA, and FTA certified urine & breath alcohol collectors.",
+  },
+  {
+    id: 1,
     service: "DNA Testing",
-    provider: "Granite State Accredited Forensics",
-    phone: "(603) 555-0177",
-    state: "NH",
-    notes: "Legal relationship verification, immigration DNA kits, and certified specimen custody.",
+    provider: "Midwest Forensic & Paternity Diagnostics",
+    city: "Chicago",
+    phone: "(312) 555-0148",
+    state: "Illinois",
+    notes: "AABB-accredited legal & informational chain-of-custody DNA collection.",
+  },
+  {
+    id: 11,
+    service: "Non-Job Related Drug and Alcohol Testing",
+    provider: "Prairie State Individual Wellness & Lab",
+    city: "Naperville",
+    phone: "(630) 555-0141",
+    state: "Illinois",
+    notes: "Private individual panels with rapid screening and lab confirmation options.",
+  },
+  {
+    id: 17,
+    service: "DNA Testing",
+    provider: "Hawkeye Forensic & Lineage Services",
+    city: "Des Moines",
+    phone: "(515) 555-0132",
+    state: "Iowa",
+    notes: "USCIS immigration DNA petitions, prenatal paternity, and accredited sample transfers.",
+  },
+  {
+    id: 21,
+    service: "DNA Testing",
+    provider: "Sunflower Legal & Immigration DNA",
+    city: "Wichita",
+    phone: "(316) 555-0184",
+    state: "Kansas",
+    notes: "Embassy-coordinated immigration DNA, legal maternity/paternity, and mobile collection.",
+  },
+  {
+    id: 13,
+    service: "DNA Testing",
+    provider: "Bluegrass Legal Genetics & Forensics",
+    city: "Louisville",
+    phone: "(502) 555-0141",
+    state: "Kentucky",
+    notes: "Court-admissible paternity, sibling, and immigration DNA chain of custody.",
   },
   {
     id: 28,
     service: "Drug and Alcohol Testing",
     provider: "Pine Tree Occupational & Marine Testing",
+    city: "Portland",
     phone: "(207) 555-0144",
-    state: "ME",
+    state: "Maine",
     notes: "USCG and DOT compliance screens, breath alcohol verification, and MRO review.",
+  },
+  {
+    id: 20,
+    service: "Drug and Alcohol Testing",
+    provider: "Magnolia Mobile Drug & Alcohol Testing",
+    city: "Jackson",
+    phone: "(601) 555-0125",
+    state: "Mississippi",
+    notes: "On-site commercial driver screening, EtG alcohol testing, and rapid lab dispatch.",
   },
   {
     id: 29,
     service: "DNA Testing",
     provider: "Big Sky Legal Genetics & Lineage",
+    city: "Billings",
     phone: "(406) 555-0189",
-    state: "MT",
+    state: "Montana",
     notes: "Court-admissible paternity, family law DNA profiling, and mobile sample collection.",
   },
   {
-    id: 30,
-    service: "Drug and Alcohol Testing",
-    provider: "Ocean State Compliance & Toxicology",
-    phone: "(401) 555-0153",
-    state: "RI",
-    notes: "Pre-employment drug panels, court-mandated EtG monitoring, and chain of custody.",
-  },
-  {
-    id: 31,
+    id: 23,
     service: "DNA Testing",
-    provider: "First State Paternity & Forensic Lab",
-    phone: "(302) 555-0121",
-    state: "DE",
-    notes: "Legal paternity, estate inheritance DNA verification, and notary-witnessed swabs.",
+    provider: "Cornhusker Forensic & Kinship Lab",
+    city: "Omaha",
+    phone: "(402) 555-0191",
+    state: "Nebraska",
+    notes: "Legal avuncular and sibling DNA profiling, notary-witnessed swabs, and lab transfers.",
   },
   {
-    id: 32,
+    id: 18,
     service: "Drug and Alcohol Testing",
-    provider: "Mount Rushmore Safety & Screening",
-    phone: "(605) 555-0196",
-    state: "SD",
-    notes: "Commercial fleet DOT testing, random consortium pools, and post-accident dispatch.",
+    provider: "Silver State Compliance & Screening",
+    city: "Las Vegas",
+    phone: "(702) 555-0173",
+    state: "Nevada",
+    notes: "Random consortium drug pools, hair follicle testing, and court-ordered monitoring.",
+  },
+  {
+    id: 27,
+    service: "DNA Testing",
+    provider: "Granite State Accredited Forensics",
+    city: "Manchester",
+    phone: "(603) 555-0177",
+    state: "New Hampshire",
+    notes: "Legal relationship verification, immigration DNA kits, and certified specimen custody.",
+  },
+  {
+    id: 12,
+    service: "Drug and Alcohol Testing",
+    provider: "Tri-State Workforce Screening Partners",
+    city: "Jersey City",
+    phone: "(201) 555-0168",
+    state: "New Jersey",
+    notes: "Full-service corporate drug-free workplace testing and consortium management.",
+  },
+  {
+    id: 22,
+    service: "Drug and Alcohol Testing",
+    provider: "Land of Enchantment Safety & Toxicology",
+    city: "Albuquerque",
+    phone: "(505) 555-0147",
+    state: "New Mexico",
+    notes: "DOT compliance drug panels, breathalyzer verification, and certified specimen sealing.",
   },
   {
     id: 33,
     service: "DNA Testing",
     provider: "Peace Garden Accredited DNA Services",
+    city: "Fargo",
     phone: "(701) 555-0162",
-    state: "ND",
+    state: "North Dakota",
     notes: "Legal kinship analysis, immigration DNA petitions, and accredited lab transfers.",
   },
   {
-    id: 34,
+    id: 10,
+    service: "DNA Testing",
+    provider: "Buckeye Genetic Chain-of-Custody Lab",
+    city: "Cleveland",
+    phone: "(216) 555-0190",
+    state: "Ohio",
+    notes: "Observed buccal swab collection with tamper-evident forensic sealing.",
+  },
+  {
+    id: 5,
+    service: "DOT Collection",
+    provider: "Great Lakes Transport Screening Hub",
+    city: "Columbus",
+    phone: "(614) 555-0119",
+    state: "Ohio",
+    notes: "24/7 post-accident and random DOT collection facility.",
+  },
+  {
+    id: 14,
     service: "Drug and Alcohol Testing",
-    provider: "Last Frontier Industrial & Aviation Testing",
-    phone: "(907) 555-0135",
-    state: "AK",
-    notes: "Remote-site DOT drug screens, breath alcohol testing, and federal chain of custody.",
+    provider: "Sooner State Occupational Screening",
+    city: "Oklahoma City",
+    phone: "(405) 555-0182",
+    state: "Oklahoma",
+    notes: "DOT urine drug testing, breath alcohol analysis, and federal chain of custody.",
+  },
+  {
+    id: 30,
+    service: "Drug and Alcohol Testing",
+    provider: "Ocean State Compliance & Toxicology",
+    city: "Providence",
+    phone: "(401) 555-0153",
+    state: "Rhode Island",
+    notes: "Pre-employment drug panels, court-mandated EtG monitoring, and chain of custody.",
+  },
+  {
+    id: 32,
+    service: "Drug and Alcohol Testing",
+    provider: "Mount Rushmore Safety & Screening",
+    city: "Sioux Falls",
+    phone: "(605) 555-0196",
+    state: "South Dakota",
+    notes: "Commercial fleet DOT testing, random consortium pools, and post-accident dispatch.",
+  },
+  {
+    id: 3,
+    service: "Drug and Alcohol Testing",
+    provider: "Apex Occupational Health & Screening",
+    city: "Dallas",
+    phone: "(469) 555-0134",
+    state: "Texas",
+    notes: "5-panel and 10-panel workplace screenings with MRO verification.",
+  },
+  {
+    id: 6,
+    service: "DNA Testing",
+    provider: "Lone Star Lineage & Legal DNA",
+    city: "Houston",
+    phone: "(713) 555-0163",
+    state: "Texas",
+    notes: "Immigration, court-ordered paternity, and sibling DNA chain of custody.",
+  },
+  {
+    id: 16,
+    service: "Drug and Alcohol Testing",
+    provider: "Beehive Workplace & Legal Toxicology",
+    city: "Salt Lake City",
+    phone: "(801) 555-0194",
+    state: "Utah",
+    notes: "Pre-employment 10-panel drug screens, MRO review, and post-accident testing.",
   },
   {
     id: 35,
     service: "DNA Testing",
     provider: "Green Mountain Legal & Kinship Lab",
+    city: "Burlington",
     phone: "(802) 555-0178",
-    state: "VT",
+    state: "Vermont",
     notes: "Court-ready paternity documentation, sibling verification, and witnessed collection.",
+  },
+  {
+    id: 25,
+    service: "DNA Testing",
+    provider: "Mountain State Legal DNA Services",
+    city: "Charleston",
+    phone: "(304) 555-0169",
+    state: "West Virginia",
+    notes:
+      "Court-ordered paternity testing, inheritance verification, and accredited chain of custody.",
   },
   {
     id: 36,
     service: "Drug and Alcohol Testing",
     provider: "Equality State Energy & Fleet Screening",
+    city: "Cheyenne",
     phone: "(307) 555-0114",
-    state: "WY",
+    state: "Wyoming",
     notes: "Oilfield and DOT compliance drug testing, hair follicle panels, and MRO review.",
   },
 ];
@@ -783,6 +822,17 @@ export default function App() {
                       <Typography variant="body2" fontWeight={600} color="text.primary">
                         {currentUser.displayName || currentUser.email}
                       </Typography>
+                      {isAdminUser(currentUser) && (
+                        <Button
+                          variant="contained"
+                          color="secondary"
+                          size="small"
+                          startIcon={<AdminPanelSettingsIcon fontSize="small" />}
+                          onClick={() => navigate("/admin")}
+                        >
+                          Admin
+                        </Button>
+                      )}
                       <Button
                         variant="contained"
                         color="primary"
@@ -865,6 +915,20 @@ export default function App() {
                 <Typography variant="body2" fontWeight={600} color="text.primary" sx={{ px: 1 }}>
                   {currentUser.displayName || currentUser.email}
                 </Typography>
+                {isAdminUser(currentUser) && (
+                  <Button
+                    fullWidth
+                    variant="contained"
+                    color="secondary"
+                    startIcon={<AdminPanelSettingsIcon />}
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      navigate("/admin");
+                    }}
+                  >
+                    Admin Dashboard
+                  </Button>
+                )}
                 <Button
                   fullWidth
                   variant="contained"
@@ -1665,6 +1729,20 @@ export default function App() {
           <Route path="/login" element={<AuthPage mode="login" />} />
           <Route path="/register" element={<AuthPage mode="register" />} />
           {getScenarioRoutes({ authChecked, currentUser })}
+          <Route
+            path="/admin/*"
+            element={
+              !authChecked ? null : currentUser ? (
+                <AdminDashboard
+                  user={currentUser}
+                  providers={INITIAL_DIRECTORY_DATA}
+                  onSignOut={handleSignOut}
+                />
+              ) : (
+                <Navigate to="/login" replace />
+              )
+            }
+          />
           <Route
             path="/members/*"
             element={

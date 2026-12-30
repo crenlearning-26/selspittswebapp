@@ -11,6 +11,8 @@ export const DOT_LESSONS = [
       "Restroom bluing agent, removing water sources, checking temperature immediately, splitting the sample in front of the donor, and donor-initialed tamper-evident seals prevent substitution and adulteration.",
     scenario:
       "An FMCSA commercial driver arrives for a random DOT 5-panel test and hands over only 35 mL of urine. Under 49 CFR § 40.193, the collector must discard the 35 mL, begin a 'shy bladder' 3-hour / 40-ounce fluid procedure, and never combine two separate voids.",
+    scenarioLink: "/members/scenarios/dot-1",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question:
@@ -68,6 +70,8 @@ export const DOT_LESSONS = [
       "Sequential test numbers printed on tamper-evident ATF strips, pre-test air blanks (0.00), and continuous collector observation during the 15-minute wait prevent residual mouth-alcohol fraud.",
     scenario:
       "A transit bus operator blows a 0.034 on the initial screening test. The BAT instructs the operator not to eat, drink, smoke, or put anything in their mouth for 15 minutes, keeps them under observation, runs an air blank (0.00), and performs the confirmation test.",
+    scenarioLink: "/members/scenarios/dot-2",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question: "What screening BrAC result triggers a mandatory DOT alcohol confirmation test?",
@@ -124,6 +128,8 @@ export const DOT_LESSONS = [
       "Collector-controlled expiration verification, timed reading, and mandatory EBT confirmation for any non-negative screen ensure forensic accuracy.",
     scenario:
       "At a remote pipeline site, a Screening Test Technician (STT) uses a saliva ASD and observes a ≥ 0.02 color change. Because an ASD cannot perform a confirmation test, the STT immediately arranges an EBT confirmation test within the 15-to-30-minute window.",
+    scenarioLink: "/members/scenarios/dot-3",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question: "Can a saliva ASD be used for a DOT alcohol confirmation test?",
@@ -189,6 +195,8 @@ export const DOT_LESSONS = [
       "Direct visual observation of the void and the mid-thigh clothing check eliminate synthetic urine bladders, hidden heating pads, and prosthetic devices.",
     scenario:
       "A driver returning from a DOT violation arrives for a Return-to-Duty (RTD) test. Under § 40.67(b), ALL Return-to-Duty and Follow-Up urine collections must be conducted under direct observation.",
+    scenarioLink: "/members/scenarios/dot-4",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question: "Which DOT testing reasons ALWAYS require a directly observed urine collection?",
@@ -255,6 +263,8 @@ export const DOT_LESSONS = [
       "Every DOT oral fluid collection is inherently directly observed by the collector, eliminating restroom substitution and synthetic urine fraud.",
     scenario:
       "A donor has a documented shy-bladder medical condition or an observed collection is needed when no same-gender urine observer is available—oral fluid provides a directly observed alternative once HHS-certified labs are in place.",
+    scenarioLink: "/members/scenarios/dot-5",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question:
@@ -317,6 +327,8 @@ export const DOT_LESSONS = [
       "Accurate reason coding on the CCF links the specimen to the proper legal standard (e.g., whether direct observation is mandatory) and prevents employers from misclassifying DOT vs. Non-DOT tests.",
     scenario:
       "A CDL driver is involved in a DOT-qualifying fatal accident at 8:00 AM. The employer must complete the DOT alcohol test within 8 hours (by 4:00 PM) and the DOT drug test within 32 hours.",
+    scenarioLink: "/members/scenarios/dot-6",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question: "What is the federal time window to complete a DOT Post-Accident alcohol test?",
@@ -373,6 +385,8 @@ export const DOT_LESSONS = [
       "Continuous monitoring during the 3-hour window ensures the donor does not obtain hidden synthetic urine or leave to avoid testing.",
     scenario:
       "At 10:00 AM a driver voids 25 mL. The collector discards it, logs 'Shy bladder started 10:00 AM', provides 8 oz water every 30 minutes (up to 40 oz), and at 11:20 AM the driver provides 50 mL, which is split and sealed.",
+    scenarioLink: "/members/scenarios/dot-7",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question:
@@ -431,6 +445,8 @@ export const DOT_LESSONS = [
       "Immediate temperature verification plus lab Specimen Validity Testing (SVT)—checking creatinine, specific gravity, pH, and oxidants—catches dilution, substitution, and chemical adulterants.",
     scenario:
       "A donor hands over a specimen at 86°F. The collector marks 'No' for temperature in range, retains the 86°F specimen to send to the lab, and immediately conducts a second collection under direct observation.",
+    scenarioLink: "/members/scenarios/dot-8",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question: "Within how many minutes must a collector read the DOT urine temperature strip?",
@@ -492,6 +508,8 @@ export const DOT_LESSONS = [
       "Bottle B remains sealed at the primary lab and is shipped to a second HHS-certified lab only if the donor requests a split-specimen retest within 72 hours of MRO notification.",
     scenario:
       "A driver's Bottle A tests positive for amphetamines. The MRO interviews the driver, confirms no valid prescription, and informs the driver they have 72 hours to request Bottle B be tested at a second certified lab.",
+    scenarioLink: "/members/scenarios/dot-9",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question:
@@ -554,6 +572,8 @@ export const DOT_LESSONS = [
       "Strict CCF reconciliation prevents switched specimens and requires documented MFR accountability whenever a correctable error occurs.",
     scenario:
       "A collector forgets to check the temperature 'Yes' box on Step 2 of the CCF. The lab flags a correctable flaw; the collector completes and signs an MFR within 5 business days so the test remains valid.",
+    scenarioLink: "/members/scenarios/dot-10",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question: "Which of the following is a FATAL flaw that cancels a DOT drug test?",

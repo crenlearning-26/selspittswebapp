@@ -7,6 +7,7 @@ import {
   Box,
   Card,
   CardContent,
+  CardMedia,
   Chip,
   Container,
   Divider,
@@ -21,6 +22,46 @@ import {
   Science as ScienceIcon,
   PersonOutline as PersonOutlineIcon,
 } from "@mui/icons-material";
+import paternityDnaFamilyImg from "../assets/images/paternity-dna-family.jpg";
+import nippDnaImg from "../assets/images/nipp-dna.jpg";
+import maternityDnaImg from "../assets/images/maternity-dna.jpg";
+import sibshipDnaImg from "../assets/images/sibship-dna.jpg";
+import grandparentageDnaImg from "../assets/images/grandparentage-dna.jpg";
+import avuncularDnaImg from "../assets/images/avuncular-dna.jpg";
+import twinZygosityDnaImg from "../assets/images/twin-zygosity-dna.jpg";
+import lineageAncestryDnaImg from "../assets/images/lineage-ancestry-dna.jpg";
+import immigrationDnaImg from "../assets/images/immigration-dna.jpg";
+import postMortemDnaImg from "../assets/images/post-mortem-dna.jpg";
+import dot5PanelUrineImg from "../assets/images/dot-5-panel-urine.jpg";
+import dotBreathAlcoholImg from "../assets/images/dot-breath-alcohol.jpg";
+import dotSalivaAsdImg from "../assets/images/dot-saliva-asd.jpg";
+import dotObservedCollectionImg from "../assets/images/dot-observed-collection.jpg";
+import dotOralFluidImg from "../assets/images/dot-oral-fluid.jpg";
+import dotEventTypesImg from "../assets/images/dot-event-types.jpg";
+import dotShyBladderImg from "../assets/images/dot-shy-bladder.jpg";
+import dotTemperatureValidityImg from "../assets/images/dot-temperature-validity.jpg";
+import dotSplitSpecimenImg from "../assets/images/dot-split-specimen.jpg";
+import dotCcfErrorsImg from "../assets/images/dot-ccf-errors.jpg";
+import daMultipanelUrineImg from "../assets/images/da-multipanel-urine.jpg";
+import daPoctRapidCupImg from "../assets/images/da-poct-rapid-cup.jpg";
+import daOralFluidImg from "../assets/images/da-oral-fluid.jpg";
+import daHairFollicleImg from "../assets/images/da-hair-follicle.jpg";
+import daFingernailToenailImg from "../assets/images/da-fingernail-toenail.jpg";
+import daEtgAlcoholImg from "../assets/images/da-etg-alcohol.jpg";
+import daPethAlcoholImg from "../assets/images/da-peth-alcohol.jpg";
+import daBloodBacImg from "../assets/images/da-blood-bac.jpg";
+import daHealthcareExtendedImg from "../assets/images/da-healthcare-extended.jpg";
+import daValidityCocImg from "../assets/images/da-validity-coc.jpg";
+import njCourtProbationImg from "../assets/images/nj-court-probation.jpg";
+import njFamilyCustodyImg from "../assets/images/nj-family-custody.jpg";
+import njPersonalPeaceImg from "../assets/images/nj-personal-peace.jpg";
+import njScramCamImg from "../assets/images/nj-scram-cam.jpg";
+import njRemoteBreathalyzerImg from "../assets/images/nj-remote-breathalyzer.jpg";
+import njSchoolAthleticsImg from "../assets/images/nj-school-athletics.jpg";
+import njRehabRecoveryImg from "../assets/images/nj-rehab-recovery.jpg";
+import njPresurgicalPainImg from "../assets/images/nj-presurgical-pain.jpg";
+import njSpecimenMatrixImg from "../assets/images/nj-specimen-matrix.jpg";
+import njLegalCocImg from "../assets/images/nj-legal-coc.jpg";
 
 const TESTING_CATEGORIES_ACCORDION = [
   {
@@ -31,6 +72,8 @@ const TESTING_CATEGORIES_ACCORDION = [
     cards: [
       {
         title: "Paternity DNA Test",
+        image: paternityDnaFamilyImg,
+        imageAlt: "Family smiling together representing Paternity DNA Testing",
         details: [
           {
             label: "Purpose",
@@ -48,6 +91,9 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "Non-Invasive Prenatal Paternity (NIPP) Test",
+        image: nippDnaImg,
+        imageAlt:
+          "Expecting parents with children representing Non-Invasive Prenatal Paternity Testing",
         details: [
           {
             label: "Purpose",
@@ -61,6 +107,8 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "Maternity DNA Test",
+        image: maternityDnaImg,
+        imageAlt: "Mother and adult daughter smiling representing Maternity DNA Testing",
         details: [
           {
             label: "Purpose",
@@ -74,6 +122,8 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "Sibship (Sibling) DNA Test",
+        image: sibshipDnaImg,
+        imageAlt: "Illustration of siblings and father representing Sibship DNA Testing",
         details: [
           {
             label: "Purpose",
@@ -87,6 +137,8 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "Grandparentage DNA Test",
+        image: grandparentageDnaImg,
+        imageAlt: "Grandparents with grandchildren representing Grandparentage DNA Testing",
         details: [
           {
             label: "Purpose",
@@ -100,6 +152,8 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "Avuncular (Aunt / Uncle) DNA Test",
+        image: avuncularDnaImg,
+        imageAlt: "Military family with newborn representing Avuncular DNA Testing",
         details: [
           {
             label: "Purpose",
@@ -109,6 +163,8 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "Twin Zygosity DNA Test",
+        image: twinZygosityDnaImg,
+        imageAlt: "Young twin brothers smiling representing Twin Zygosity DNA Testing",
         details: [
           {
             label: "Purpose",
@@ -118,6 +174,8 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "Lineage & Ancestry DNA Tests (Y-STR & mtDNA)",
+        image: lineageAncestryDnaImg,
+        imageAlt: "Multi-generational family portrait representing Lineage and Ancestry DNA Tests",
         details: [
           {
             label: "Y-Chromosome (Y-STR)",
@@ -131,6 +189,8 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "Immigration DNA Testing (AABB-Accredited)",
+        image: immigrationDnaImg,
+        imageAlt: "Laboratory specialist handling sealed kits for Immigration DNA Testing",
         details: [
           {
             label: "Purpose",
@@ -140,6 +200,9 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "Post-Mortem / Forensic DNA Testing",
+        image: postMortemDnaImg,
+        imageAlt:
+          "Gloved specialist placing forensic specimen into lockbox for Post-Mortem DNA Testing",
         details: [
           {
             label: "Purpose",
@@ -157,6 +220,8 @@ const TESTING_CATEGORIES_ACCORDION = [
     cards: [
       {
         title: "DOT 5-Panel Urine Drug Screen",
+        image: dot5PanelUrineImg,
+        imageAlt: "Laboratory specimen cups for DOT 5-Panel Urine Drug Screen",
         details: [
           {
             label: "Purpose",
@@ -170,6 +235,8 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "DOT Breath Alcohol Test (BAT)",
+        image: dotBreathAlcoholImg,
+        imageAlt: "Commercial driver performing a DOT Breath Alcohol Test on an EBT device",
         details: [
           {
             label: "Purpose",
@@ -183,6 +250,8 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "DOT Saliva Alcohol Screening (ASD)",
+        image: dotSalivaAsdImg,
+        imageAlt: "Collector conducting a DOT Saliva Alcohol Screening test",
         details: [
           {
             label: "Purpose",
@@ -192,6 +261,8 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "DOT Directly Observed Urine Collection",
+        image: dotObservedCollectionImg,
+        imageAlt: "Collector and driver preparing for DOT Directly Observed Urine Collection",
         details: [
           {
             label: "Purpose",
@@ -205,6 +276,8 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "DOT Oral Fluid (Saliva) Drug Collection",
+        image: dotOralFluidImg,
+        imageAlt: "Sealed specimen bottles representing DOT Oral Fluid Drug Collection",
         details: [
           {
             label: "Purpose",
@@ -214,6 +287,8 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "DOT Collection Event Types (Testing Reasons)",
+        image: dotEventTypesImg,
+        imageAlt: "Commercial truck post-accident scene representing DOT testing reasons",
         details: [
           {
             label: "Pre-Employment",
@@ -237,6 +312,67 @@ const TESTING_CATEGORIES_ACCORDION = [
           },
         ],
       },
+      {
+        title: "Shy Bladder & Insufficient Specimen Procedures",
+        image: dotShyBladderImg,
+        imageAlt: "Gloved hand holding an insufficient urine specimen under 45 mL",
+        details: [
+          {
+            label: "Purpose",
+            text: "49 CFR Part 40 protocol when a donor cannot provide at least 45 mL of urine on the first attempt.",
+          },
+          {
+            label: "Protocol",
+            text: "Donor is given up to 3 hours and up to 40 oz of fluid; failure to provide 45 mL triggers a mandatory MRO medical evaluation.",
+          },
+        ],
+      },
+      {
+        title: "Specimen Temperature, Adulteration & Validity Checks",
+        image: dotTemperatureValidityImg,
+        imageAlt:
+          "Collector verifying specimen temperature strip within 90 to 100 degrees Fahrenheit",
+        details: [
+          {
+            label: "Temperature Window",
+            text: "Urine temperature must read between 90°F and 100°F (32°C–38°C) within 4 minutes of collection.",
+          },
+          {
+            label: "Validity",
+            text: "Collectors inspect for unusual color, odor, foaming, or signs of tampering; out-of-range temperature triggers an immediate observed recollection.",
+          },
+        ],
+      },
+      {
+        title: "Split Specimen Rights & MRO Verification",
+        image: dotSplitSpecimenImg,
+        imageAlt: "Illustration of pouring a urine specimen into Bottle A and Bottle B split tubes",
+        details: [
+          {
+            label: "Split Collection",
+            text: "Every DOT urine collection is poured into Primary (Bottle A, ≥30 mL) and Split (Bottle B, ≥15 mL) containers and sealed in front of the donor.",
+          },
+          {
+            label: "MRO & Bottle B",
+            text: "If Bottle A tests positive, adulterated, or substituted, the MRO informs the donor of their 72-hour right to request Bottle B re-testing at a second HHS-certified lab.",
+          },
+        ],
+      },
+      {
+        title: "Federal CCF Error Correction & Fatal Flaws",
+        image: dotCcfErrorsImg,
+        imageAlt: "Collector reviewing Federal Custody and Control Form for errors and fatal flaws",
+        details: [
+          {
+            label: "Fatal Flaws",
+            text: "Missing collector signature, broken or missing tamper-evident bottle seals, mismatched Specimen IDs, or insufficient volume cancel the test immediately.",
+          },
+          {
+            label: "Correctable Flaws",
+            text: "Minor omissions (e.g., missing donor signature or unchecked box) require a signed Memorandum for Record (MFR) from the collector.",
+          },
+        ],
+      },
     ],
   },
   {
@@ -247,6 +383,8 @@ const TESTING_CATEGORIES_ACCORDION = [
     cards: [
       {
         title: "Multi-Panel Urine Drug Screens (5, 10, 12, and 14-Panel)",
+        image: daMultipanelUrineImg,
+        imageAlt: "Workplace safety testing for Multi-Panel Urine Drug Screens",
         details: [
           { label: "5-Panel", text: "THC, Cocaine, Opiates, Amphetamines, PCP." },
           {
@@ -261,6 +399,8 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "Instant / Point-of-Care (POCT) Rapid Drug Cups",
+        image: daPoctRapidCupImg,
+        imageAlt: "Instant Point-of-Care rapid urine drug screening cup",
         details: [
           {
             label: "Purpose",
@@ -270,6 +410,8 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "Oral Fluid (Saliva) Lab & Rapid Drug Tests",
+        image: daOralFluidImg,
+        imageAlt: "Observed oral fluid saliva swab drug test collection",
         details: [
           {
             label: "Purpose",
@@ -279,6 +421,8 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "Hair Follicle Drug Testing (5-Panel to 17-Panel)",
+        image: daHairFollicleImg,
+        imageAlt: "Illustration of hair follicle sample collection",
         details: [
           {
             label: "Purpose",
@@ -288,6 +432,8 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "Fingernail / Toenail Drug Testing",
+        image: daFingernailToenailImg,
+        imageAlt: "Keratin fingernail specimen testing when hair is unavailable",
         details: [
           {
             label: "Purpose",
@@ -297,6 +443,8 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "EtG / EtS Urine Alcohol Testing (80-Hour Alcohol Test)",
+        image: daEtgAlcoholImg,
+        imageAlt: "Alcohol beverage representing 80-hour EtG and EtS biomarker testing",
         details: [
           {
             label: "Purpose",
@@ -306,6 +454,8 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "PEth (Phosphatidylethanol) Blood Spot Alcohol Test",
+        image: daPethAlcoholImg,
+        imageAlt: "Packaged pharmaceutical and substance panels for extended biomarker review",
         details: [
           {
             label: "Purpose",
@@ -315,6 +465,8 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "Blood Drug & Alcohol Panel (BAC & Toxicology)",
+        image: daBloodBacImg,
+        imageAlt: "Clinical blood draw for Blood Alcohol Concentration and toxicology",
         details: [
           {
             label: "Purpose",
@@ -324,10 +476,27 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "Healthcare & Professional Extended Panels",
+        image: daHealthcareExtendedImg,
+        imageAlt: "Healthcare clinician inspecting extended toxicology panel specimen",
         details: [
           {
             label: "Purpose",
             text: "Specialized 14- to 20-panel screens (including Meperidine, Ketamine, Propofol, Gabapentin, and Kratom) tailored for hospitals, physicians, nurses, and pharmacists.",
+          },
+        ],
+      },
+      {
+        title: "Specimen Validity, Adulteration & Non-DOT COC Integrity",
+        image: daValidityCocImg,
+        imageAlt: "Gloved hand inspecting Non-DOT specimen temperature strip and custody seal",
+        details: [
+          {
+            label: "Validity Checks",
+            text: "Checks specimen temperature (90°F–100°F), pH, creatinine, and oxidants to detect dilution, substitution, or chemical adulteration.",
+          },
+          {
+            label: "COC Integrity",
+            text: "Maintains signed Non-DOT Chain of Custody forms, donor ID verification, and tamper-evident seals for defensible workplace or clinical reporting.",
           },
         ],
       },
@@ -341,6 +510,8 @@ const TESTING_CATEGORIES_ACCORDION = [
     cards: [
       {
         title: "Court-Ordered & Probation / Parole Monitoring",
+        image: njCourtProbationImg,
+        imageAlt: "Forensic specimen screening for Court-Ordered and Probation Monitoring",
         details: [
           {
             label: "Purpose",
@@ -350,6 +521,8 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "Family Law & Child Custody Testing",
+        image: njFamilyCustodyImg,
+        imageAlt: "Everyday products compared against Chain of Custody Family Law testing",
         details: [
           {
             label: "Purpose",
@@ -359,6 +532,8 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "Personal / Parental / Peace-of-Mind Testing",
+        image: njPersonalPeaceImg,
+        imageAlt: "Rapid screening cup for Personal and Peace-of-Mind Testing",
         details: [
           {
             label: "Purpose",
@@ -368,6 +543,8 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "SCRAM CAM (Continuous Alcohol Monitoring Ankle Bracelet)",
+        image: njScramCamImg,
+        imageAlt: "Alcohol and substance monitoring for SCRAM CAM compliance",
         details: [
           {
             label: "Purpose",
@@ -377,6 +554,8 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "Remote Breathalyzer / Soberlink Monitoring",
+        image: njRemoteBreathalyzerImg,
+        imageAlt: "Handheld remote breathalyzer monitoring device",
         details: [
           {
             label: "Purpose",
@@ -386,6 +565,8 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "School, Collegiate & Youth Athletics Testing",
+        image: njSchoolAthleticsImg,
+        imageAlt: "Social substance screening for School and Athletics Testing",
         details: [
           {
             label: "Purpose",
@@ -395,6 +576,8 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "Rehabilitation, Sober Living & Recovery House Testing",
+        image: njRehabRecoveryImg,
+        imageAlt: "Recovery compliance screening for Rehabilitation and Sober Living",
         details: [
           {
             label: "Purpose",
@@ -404,10 +587,34 @@ const TESTING_CATEGORIES_ACCORDION = [
       },
       {
         title: "Pre-Surgical & Pain Management Compliance Testing",
+        image: njPresurgicalPainImg,
+        imageAlt: "Clinical specialist preparing Pre-Surgical and Pain Management testing",
         details: [
           {
             label: "Purpose",
             text: "Clinical toxicology screens ordered by physicians to verify patients are taking prescribed controlled medications properly and abstaining from illicit substances.",
+          },
+        ],
+      },
+      {
+        title: "Choosing the Right Specimen Matrix for Non-Job Cases",
+        image: njSpecimenMatrixImg,
+        imageAlt: "Keratin nail specimen matrix for long-term non-job testing",
+        details: [
+          {
+            label: "Matrix Selection",
+            text: "Matches detection window to the legal or personal need—urine/saliva for recent use (1–4 days), EtG for 80-hour alcohol, and hair or nails for 90-day to 12-month history.",
+          },
+        ],
+      },
+      {
+        title: "Legal Chain of Custody Documentation for Non-Job Cases",
+        image: njLegalCocImg,
+        imageAlt: "Gloved hand verifying urine temperature strip and Chain of Custody seal",
+        details: [
+          {
+            label: "Court Admissibility",
+            text: "Requires neutral third-party collection, government photo ID verification, temperature/validity checks, and tamper-evident seals to be accepted in court.",
           },
         ],
       },
@@ -505,6 +712,7 @@ export default function TestingServicesAccordion({ expandedCategory, onToggleCat
                           height: "100%",
                           display: "flex",
                           flexDirection: "column",
+                          overflow: "hidden",
                           border: "1px solid",
                           borderColor: "divider",
                           borderTop: "4px solid",
@@ -514,6 +722,22 @@ export default function TestingServicesAccordion({ expandedCategory, onToggleCat
                               : `${category.color}.main`,
                         }}
                       >
+                        {card.image && (
+                          <CardMedia
+                            component="img"
+                            image={card.image}
+                            alt={card.imageAlt || card.title}
+                            loading="lazy"
+                            sx={{
+                              height: 200,
+                              width: "100%",
+                              objectFit: "cover",
+                              objectPosition: "center 30%",
+                              borderBottom: "1px solid",
+                              borderColor: "divider",
+                            }}
+                          />
+                        )}
                         <CardContent sx={{ p: 2.5, flexGrow: 1 }}>
                           <Typography
                             variant="subtitle1"

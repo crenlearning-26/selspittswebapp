@@ -11,6 +11,8 @@ export const DRUG_ALCOHOL_LESSONS = [
       "Non-DOT COC forms, immediate temperature checks, and lab-based Specimen Validity Testing (SVT) protect workplace decisions against legal challenge.",
     scenario:
       "A warehouse employer requests a 12-panel pre-employment screen to include Oxycodone, Buprenorphine, Fentanyl, and Tramadol—substances that a standard 5-panel screen would miss.",
+    scenarioLink: "/members/scenarios/da-1",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question: "Which drugs are added in a 10-panel screen compared to a 5-panel screen?",
@@ -76,6 +78,8 @@ export const DRUG_ALCOHOL_LESSONS = [
       "Never take adverse employment action on a rapid screen alone; seal and ship non-negative specimens under COC for definitive mass spectrometry confirmation.",
     scenario:
       "A POCT cup shows a faint line for amphetamines at 5 minutes. Under immunoassay rules, ANY visible line—even faint—is a negative result; only the complete absence of a test line is a presumptive non-negative.",
+    scenarioLink: "/members/scenarios/da-2",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question: "On a standard POCT immunoassay drug cup, what does a faint test line indicate?",
@@ -137,6 +141,8 @@ export const DRUG_ALCOHOL_LESSONS = [
       "Direct visual observation throughout collection makes specimen substitution virtually impossible.",
     scenario:
       "A post-accident workplace test needs to detect very recent THC or cocaine use (within the last 1–48 hours) on-site with no restroom available; oral fluid is ideal.",
+    scenarioLink: "/members/scenarios/da-3",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question: "What is the typical detection window for oral fluid (saliva) drug testing?",
@@ -193,6 +199,8 @@ export const DRUG_ALCOHOL_LESSONS = [
       "Collector-cut scalp hair with documented collection site, foil alignment, and sealed COC foil prevents donors from mailing someone else's hair.",
     scenario:
       "A donor arrives with a completely shaved head. The collector documents 'No head hair available' and collects body hair (chest, arm, or leg) per lab protocol.",
+    scenarioLink: "/members/scenarios/da-4",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question:
@@ -255,6 +263,8 @@ export const DRUG_ALCOHOL_LESSONS = [
       "Direct observation of nail clipping, weight verification, and sealed COC foil prevent substitution.",
     scenario:
       "An individual with alopecia (no head or body hair) needs a long-term abstinence test; fingernail clippings provide a 3-to-6-month window, and toenails provide up to 12 months.",
+    scenarioLink: "/members/scenarios/da-5",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question: "What is the approximate detection window for fingernail drug testing?",
@@ -310,6 +320,8 @@ export const DRUG_ALCOHOL_LESSONS = [
       "Testing both EtG and EtS (since bacteria can degrade EtG in unrefrigerated urine, while EtS remains stable) plus creatinine normalization prevents false results.",
     scenario:
       "A recovery program tests a participant Monday morning for weekend drinking. Breath alcohol is 0.00, but EtG/EtS detects ethanol metabolites for up to 72–80 hours.",
+    scenarioLink: "/members/scenarios/da-6",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question: "What do EtG and EtS urine tests detect?",
@@ -371,6 +383,8 @@ export const DRUG_ALCOHOL_LESSONS = [
       "Because PEth only forms in red blood cell membranes in the presence of ethanol, it cannot be triggered by hand sanitizer or mouthwash and resists water-loading dilution.",
     scenario:
       "A pilot or custody litigant claims elevated EtG came from kombucha or hand sanitizer; a PEth DBS test (typically >20 ng/mL) confirms chronic/heavy alcohol consumption over the past 2–4 weeks.",
+    scenarioLink: "/members/scenarios/da-7",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question: "What lookback window does a PEth blood spot test cover?",
@@ -431,6 +445,8 @@ export const DRUG_ALCOHOL_LESSONS = [
       "Gray-top preservative tubes, non-alcohol skin prep, phlebotomist ID verification, and tamper-evident tube seals ensure hospital and legal admissibility.",
     scenario:
       "After a severe industrial accident, a hospital phlebotomist draws gray-top tubes using iodine prep so exact Blood Alcohol Concentration (BAC) and active parent drug levels are preserved.",
+    scenarioLink: "/members/scenarios/da-8",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question:
@@ -498,6 +514,8 @@ export const DRUG_ALCOHOL_LESSONS = [
       "Observed/monitored collection, SVT checks, and expanded LC-MS/MS panels close loopholes for healthcare professionals with clinical access.",
     scenario:
       "A surgical nurse in a state health-professional monitoring program is tested with a 20-panel screen specifically including Propofol, Fentanyl, Meperidine, and Ketamine.",
+    scenarioLink: "/members/scenarios/da-9",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question: "Which drugs are uniquely included in Healthcare Extended Panels (14–20 panel)?",
@@ -559,6 +577,8 @@ export const DRUG_ALCOHOL_LESSONS = [
       "Temperature range enforcement (90°F–100°F), lab SVT (creatinine, pH, specific gravity, nitrites/oxidants), and tamper-evident seals detect adulteration.",
     scenario:
       "A Non-DOT urine sample reads 103°F on the cup strip—indicating artificial heating (like a microwave or hand warmer). The collector documents the out-of-range temperature and follows employer protocol for an observed recollection.",
+    scenarioLink: "/members/scenarios/da-10",
+    scenarioLinkLabel: "Try This Scenario (Lesson Extra)",
     quiz: [
       {
         question: "What does a urine temperature reading of 103°F most likely indicate?",

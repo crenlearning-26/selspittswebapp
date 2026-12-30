@@ -1,6 +1,7 @@
 import React from "react";
 import { Navigate, Route } from "react-router-dom";
 import { TEN_TEST_SCENARIOS } from "../data/tenTestScenarios";
+import { COURSE_SCENARIOS } from "../data/courseScenarios";
 import ScenarioTemplatePage from "../pages/scenarios/ScenarioTemplatePage";
 import BenefitsInDangerScenario from "../pages/scenarios/BenefitsInDangerScenario";
 import VirginiaNippScenario from "../pages/scenarios/VirginiaNippScenario";
@@ -151,6 +152,13 @@ export function getScenarioRoutes({ authChecked, currentUser }) {
           />
         )}
       />
+      {COURSE_SCENARIOS.map((scenario) => (
+        <Route
+          key={scenario.id}
+          path={scenario.route}
+          element={wrapProtected(<ScenarioTemplatePage scenario={scenario} />)}
+        />
+      ))}
     </>
   );
 }
