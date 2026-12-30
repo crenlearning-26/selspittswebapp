@@ -14,7 +14,7 @@ const date = new Date().getFullYear();
 
 export default {
   brand: {
-    name: "Material Kit 2 PRO",
+    name: "We use Material Kit 2 PRO",
     image: logoCT,
     route: "/",
   },
