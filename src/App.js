@@ -1297,7 +1297,7 @@ export default function App() {
                                 sx={{ fontWeight: 700 }}
                               />
                               <Typography variant="h5" fontWeight={800} color="primary.main">
-                                $149.00 / Pro LMS
+                                $49.00 / Pro LMS
                               </Typography>
                             </Box>
 
@@ -2006,7 +2006,7 @@ export default function App() {
                 <Typography variant="body2">
                   Equip your team with accredited chain-of-custody training courses, specimen
                   collection SOP templates, and compliance support kits —{" "}
-                  <strong>$149.00 one-time cost</strong>.
+                  <strong>$49.00 one-time cost</strong>.
                 </Typography>
                 {currentUser ? (
                   <Alert severity="success">
