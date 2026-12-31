@@ -1251,20 +1251,6 @@ export default function App() {
                               ))}
                             </Stack>
                           </CardContent>
-
-                          <CardActions sx={{ p: { xs: 3, md: 4 }, pt: 0 }}>
-                            <Button
-                              fullWidth
-                              component="a"
-                              href="/free-individual-guides.pdf"
-                              download="Sels-Pitts-Free-Individual-Guides.pdf"
-                              variant="outlined"
-                              color="secondary"
-                              size="large"
-                            >
-                              Access Free Individual Guides
-                            </Button>
-                          </CardActions>
                         </Card>
                       </Grid>
 
@@ -1829,6 +1815,9 @@ export default function App() {
               <Grid item xs={12} md={6} sx={{ textAlign: { xs: "left", md: "right" } }}>
                 <Typography variant="caption" display="block">
                   &copy; {new Date().getFullYear()} Sels Pitts, LLC. All rights reserved.
+                </Typography>
+                <Typography variant="caption" display="block" color="rgba(255, 255, 255, 0.78)">
+                  Sels Pitts, LLC uses templates developed by Creative-Tims Templates
                 </Typography>
                 <Typography variant="caption" color="rgba(255, 255, 255, 0.6)">
                   Public Service Directory &bull; Individual Testing Assistance &bull; Professional

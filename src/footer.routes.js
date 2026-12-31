@@ -74,7 +74,7 @@ export default {
   ],
   copyright: (
     <MKTypography variant="button" fontWeight="regular">
-      All rights reserved. Copyright &copy; {date} Material Kit by{" "}
+      &copy; {date} Sels Pitts, LLC uses templates developed by{" "}
       <MKTypography
         component="a"
         href="https://www.creative-tim.com"
@@ -83,7 +83,7 @@ export default {
         variant="button"
         fontWeight="regular"
       >
-        Creative Tim
+        Creative-Tims Templates
       </MKTypography>
       .
     </MKTypography>

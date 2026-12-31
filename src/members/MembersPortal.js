@@ -15,6 +15,10 @@ import {
   Checkbox,
   Chip,
   Container,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
   Divider,
   FormControlLabel,
   Grid,
@@ -60,6 +64,7 @@ import {
   School as SchoolIcon,
   Science as ScienceIcon,
   Search as SearchIcon,
+  ShoppingCart as ShoppingCartIcon,
   VerifiedUser as VerifiedUserIcon,
 } from "@mui/icons-material";
 import { DNA_LESSONS } from "./data/dnaLessons";
@@ -142,6 +147,7 @@ export default function MembersPortal({ user, providers, onSignOut }) {
   const [checkedAuditItems, setCheckedAuditItems] = useState({});
   const [expandedSopId, setExpandedSopId] = useState("testing-sites-directory");
   const [scenarioTrackFilter, setScenarioTrackFilter] = useState("All");
+  const [spaOfferOpen, setSpaOfferOpen] = useState(false);
 
   const handleJumpToSopSection = (sectionId) => {
     setExpandedSopId(sectionId);
@@ -298,7 +304,17 @@ export default function MembersPortal({ user, providers, onSignOut }) {
                 direction={{ xs: "row", md: "column" }}
                 spacing={1.25}
                 alignItems={{ xs: "center", md: "flex-end" }}
+                flexWrap="wrap"
               >
+                <Button
+                  variant="contained"
+                  color="secondary"
+                  startIcon={<ShoppingCartIcon />}
+                  onClick={() => setSpaOfferOpen(true)}
+                  sx={{ fontWeight: 700 }}
+                >
+                  Single Page Apps for Sale — $29.00
+                </Button>
                 <Button
                   variant="contained"
                   startIcon={<SearchIcon />}
@@ -1603,6 +1619,25 @@ export default function MembersPortal({ user, providers, onSignOut }) {
           </Paper>
         )}
       </Container>
+
+      <Dialog open={spaOfferOpen} onClose={() => setSpaOfferOpen(false)} maxWidth="xs" fullWidth>
+        <DialogTitle sx={{ fontWeight: 700 }}>Single Page Apps for Sale — $29.00</DialogTitle>
+        <DialogContent dividers>
+          <Stack spacing={1.5}>
+            <Typography variant="body2">
+              Purchase ready-to-launch Single Page Applications (SPAs) for <strong>$29.00</strong>.
+            </Typography>
+            <Alert severity="info">
+              Online checkout for Single Page Apps ($29.00) is coming soon.
+            </Alert>
+          </Stack>
+        </DialogContent>
+        <DialogActions sx={{ px: 3, py: 2 }}>
+          <Button variant="contained" onClick={() => setSpaOfferOpen(false)}>
+            Close
+          </Button>
+        </DialogActions>
+      </Dialog>
     </Box>
   );
 }
