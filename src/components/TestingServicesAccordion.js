@@ -21,6 +21,7 @@ import {
   LocalShipping as LocalShippingIcon,
   Science as ScienceIcon,
   PersonOutline as PersonOutlineIcon,
+  AttachMoney as AttachMoneyIcon,
 } from "@mui/icons-material";
 import paternityDnaFamilyImg from "../assets/images/paternity-dna-family.jpg";
 import nippDnaImg from "../assets/images/nipp-dna.jpg";
@@ -74,6 +75,8 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "Paternity DNA Test",
         image: paternityDnaFamilyImg,
         imageAlt: "Family smiling together representing Paternity DNA Testing",
+        pricing:
+          "Informational/home: ~$225–$325 • Legal (COC): ~$295–$425+ (plus per-person collection fees where billed separately).",
         details: [
           {
             label: "Purpose",
@@ -94,6 +97,8 @@ const TESTING_CATEGORIES_ACCORDION = [
         image: nippDnaImg,
         imageAlt:
           "Expecting parents with children representing Non-Invasive Prenatal Paternity Testing",
+        pricing:
+          "~$1,300–$1,600+ depending on turnaround time and lab (invasive routes like amniocentesis or CVS are separate medical procedures).",
         details: [
           {
             label: "Purpose",
@@ -109,6 +114,7 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "Maternity DNA Test",
         image: maternityDnaImg,
         imageAlt: "Mother and adult daughter smiling representing Maternity DNA Testing",
+        pricing: "~$325–$425+ depending on legal (COC) vs. informational handling.",
         details: [
           {
             label: "Purpose",
@@ -124,6 +130,7 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "Sibship (Sibling) DNA Test",
         image: sibshipDnaImg,
         imageAlt: "Illustration of siblings and father representing Sibship DNA Testing",
+        pricing: "~$350–$695+ (higher for multi-person reconstructions or missing-mother setups).",
         details: [
           {
             label: "Purpose",
@@ -139,6 +146,7 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "Grandparentage DNA Test",
         image: grandparentageDnaImg,
         imageAlt: "Grandparents with grandchildren representing Grandparentage DNA Testing",
+        pricing: "~$350–$695+ (higher for multi-person reconstructions or missing-mother setups).",
         details: [
           {
             label: "Purpose",
@@ -154,6 +162,7 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "Avuncular (Aunt / Uncle) DNA Test",
         image: avuncularDnaImg,
         imageAlt: "Military family with newborn representing Avuncular DNA Testing",
+        pricing: "~$350–$695+ (higher for multi-person reconstructions or missing-mother setups).",
         details: [
           {
             label: "Purpose",
@@ -165,6 +174,7 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "Twin Zygosity DNA Test",
         image: twinZygosityDnaImg,
         imageAlt: "Young twin brothers smiling representing Twin Zygosity DNA Testing",
+        pricing: "~$350–$695+ depending on legal (COC) vs. informational handling.",
         details: [
           {
             label: "Purpose",
@@ -176,6 +186,7 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "Lineage & Ancestry DNA Tests (Y-STR & mtDNA)",
         image: lineageAncestryDnaImg,
         imageAlt: "Multi-generational family portrait representing Lineage and Ancestry DNA Tests",
+        pricing: "Ancestry/lineage panels (Y-STR, mtDNA) vary widely by lab and marker depth.",
         details: [
           {
             label: "Y-Chromosome (Y-STR)",
@@ -191,6 +202,7 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "Immigration DNA Testing (AABB-Accredited)",
         image: immigrationDnaImg,
         imageAlt: "Laboratory specialist handling sealed kits for Immigration DNA Testing",
+        pricing: "Often ~$500+ for AABB-accredited cases before extra travelers and shipping.",
         details: [
           {
             label: "Purpose",
@@ -203,6 +215,8 @@ const TESTING_CATEGORIES_ACCORDION = [
         image: postMortemDnaImg,
         imageAlt:
           "Gloved specialist placing forensic specimen into lockbox for Post-Mortem DNA Testing",
+        pricing:
+          "Custom/quote-based (often starting in the high hundreds per sample/case plus legal/expert fees).",
         details: [
           {
             label: "Purpose",
@@ -222,6 +236,8 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "DOT 5-Panel Urine Drug Screen",
         image: dot5PanelUrineImg,
         imageAlt: "Laboratory specimen cups for DOT 5-Panel Urine Drug Screen",
+        pricing:
+          "~$35–$140 all-in (depending on collection, lab & MRO bundling); federal Clearinghouse queries are $1.25/query.",
         details: [
           {
             label: "Purpose",
@@ -237,6 +253,7 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "DOT Breath Alcohol Test (BAT)",
         image: dotBreathAlcoholImg,
         imageAlt: "Commercial driver performing a DOT Breath Alcohol Test on an EBT device",
+        pricing: "~$40–$100+ (urine + BAT combo visits cost less than two separate visits).",
         details: [
           {
             label: "Purpose",
@@ -252,6 +269,8 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "DOT Saliva Alcohol Screening (ASD)",
         image: dotSalivaAsdImg,
         imageAlt: "Collector conducting a DOT Saliva Alcohol Screening test",
+        pricing:
+          "~$45–$90+ depending on provider (near or slightly above urine when device costs are factored in).",
         details: [
           {
             label: "Purpose",
@@ -263,6 +282,8 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "DOT Directly Observed Urine Collection",
         image: dotObservedCollectionImg,
         imageAlt: "Collector and driver preparing for DOT Directly Observed Urine Collection",
+        pricing:
+          "Often billed as add-on or re-test fees; observed, after-hours, and mobile fees vary heavily by site.",
         details: [
           {
             label: "Purpose",
@@ -278,6 +299,8 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "DOT Oral Fluid (Saliva) Drug Collection",
         image: dotOralFluidImg,
         imageAlt: "Sealed specimen bottles representing DOT Oral Fluid Drug Collection",
+        pricing:
+          "~$45–$90+ depending on provider (near or slightly above urine when lab/device costs are factored in).",
         details: [
           {
             label: "Purpose",
@@ -289,6 +312,8 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "DOT Collection Event Types (Testing Reasons)",
         image: dotEventTypesImg,
         imageAlt: "Commercial truck post-accident scene representing DOT testing reasons",
+        pricing:
+          "Priced by test type (~$35–$140 urine; ~$40–$100+ BAT); after-hours & post-accident mobile fees vary by site.",
         details: [
           {
             label: "Pre-Employment",
@@ -316,6 +341,8 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "Shy Bladder & Insufficient Specimen Procedures",
         image: dotShyBladderImg,
         imageAlt: "Gloved hand holding an insufficient urine specimen under 45 mL",
+        pricing:
+          "Often billed as add-on extended-wait or MRO medical evaluation fees; varies heavily by site.",
         details: [
           {
             label: "Purpose",
@@ -332,6 +359,8 @@ const TESTING_CATEGORIES_ACCORDION = [
         image: dotTemperatureValidityImg,
         imageAlt:
           "Collector verifying specimen temperature strip within 90 to 100 degrees Fahrenheit",
+        pricing:
+          "Included in standard DOT collection; out-of-range temperature triggers an observed recollection (add-on fees vary by site).",
         details: [
           {
             label: "Temperature Window",
@@ -347,6 +376,8 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "Split Specimen Rights & MRO Verification",
         image: dotSplitSpecimenImg,
         imageAlt: "Illustration of pouring a urine specimen into Bottle A and Bottle B split tubes",
+        pricing:
+          "Initial split collection is included; Bottle B re-testing at a second HHS-certified lab is billed as a separate re-test fee.",
         details: [
           {
             label: "Split Collection",
@@ -362,6 +393,8 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "Federal CCF Error Correction & Fatal Flaws",
         image: dotCcfErrorsImg,
         imageAlt: "Collector reviewing Federal Custody and Control Form for errors and fatal flaws",
+        pricing:
+          "Often billed as re-test or training fees (e.g., collector error-correction training around $175 at published clinics).",
         details: [
           {
             label: "Fatal Flaws",
@@ -385,6 +418,7 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "Multi-Panel Urine Drug Screens (5, 10, 12, and 14-Panel)",
         image: daMultipanelUrineImg,
         imageAlt: "Workplace safety testing for Multi-Panel Urine Drug Screens",
+        pricing: "Lab panels generally ~$45–$100+ depending on panel size and confirmation.",
         details: [
           { label: "5-Panel", text: "THC, Cocaine, Opiates, Amphetamines, PCP." },
           {
@@ -401,6 +435,8 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "Instant / Point-of-Care (POCT) Rapid Drug Cups",
         image: daPoctRapidCupImg,
         imageAlt: "Instant Point-of-Care rapid urine drug screening cup",
+        pricing:
+          "Instant cups often ~$40–$70 (lab GC/MS or LC-MS/MS confirmation billed separately if non-negative).",
         details: [
           {
             label: "Purpose",
@@ -412,6 +448,7 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "Oral Fluid (Saliva) Lab & Rapid Drug Tests",
         image: daOralFluidImg,
         imageAlt: "Observed oral fluid saliva swab drug test collection",
+        pricing: "~$50–$85+ depending on panel size and rapid vs. lab confirmation.",
         details: [
           {
             label: "Purpose",
@@ -423,6 +460,7 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "Hair Follicle Drug Testing (5-Panel to 17-Panel)",
         image: daHairFollicleImg,
         imageAlt: "Illustration of hair follicle sample collection",
+        pricing: "~$115–$375+ scaling up with panel count (5 to 17–20 panels) and add-ons.",
         details: [
           {
             label: "Purpose",
@@ -434,6 +472,7 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "Fingernail / Toenail Drug Testing",
         image: daFingernailToenailImg,
         imageAlt: "Keratin fingernail specimen testing when hair is unavailable",
+        pricing: "~$115–$375+ scaling up with panel count (5 to 17–20 panels) and add-ons.",
         details: [
           {
             label: "Purpose",
@@ -445,6 +484,7 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "EtG / EtS Urine Alcohol Testing (80-Hour Alcohol Test)",
         image: daEtgAlcoholImg,
         imageAlt: "Alcohol beverage representing 80-hour EtG and EtS biomarker testing",
+        pricing: "EtG urine often ~$40–$85+ (bundled or standalone).",
         details: [
           {
             label: "Purpose",
@@ -456,6 +496,7 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "PEth (Phosphatidylethanol) Blood Spot Alcohol Test",
         image: daPethAlcoholImg,
         imageAlt: "Packaged pharmaceutical and substance panels for extended biomarker review",
+        pricing: "PEth blood testing frequently ~$260+ depending on lab and draw site.",
         details: [
           {
             label: "Purpose",
@@ -467,6 +508,8 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "Blood Drug & Alcohol Panel (BAC & Toxicology)",
         image: daBloodBacImg,
         imageAlt: "Clinical blood draw for Blood Alcohol Concentration and toxicology",
+        pricing:
+          "Usually quote-based or ~$100–$300+ depending on draw/mobile fees and toxicology depth.",
         details: [
           {
             label: "Purpose",
@@ -478,6 +521,8 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "Healthcare & Professional Extended Panels",
         image: daHealthcareExtendedImg,
         imageAlt: "Healthcare clinician inspecting extended toxicology panel specimen",
+        pricing:
+          "Usually quote-based or ~$100–$300+ depending on draw/mobile fees and toxicology depth.",
         details: [
           {
             label: "Purpose",
@@ -489,6 +534,8 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "Specimen Validity, Adulteration & Non-DOT COC Integrity",
         image: daValidityCocImg,
         imageAlt: "Gloved hand inspecting Non-DOT specimen temperature strip and custody seal",
+        pricing:
+          "Standard validity checks included in lab panels (~$45–$100+); formal COC handling fees vary by clinic.",
         details: [
           {
             label: "Validity Checks",
@@ -512,6 +559,8 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "Court-Ordered & Probation / Parole Monitoring",
         image: njCourtProbationImg,
         imageAlt: "Forensic specimen screening for Court-Ordered and Probation Monitoring",
+        pricing:
+          "Priced as the underlying urine/hair/EtG/breath test plus chain-of-custody or court documentation fees.",
         details: [
           {
             label: "Purpose",
@@ -523,6 +572,8 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "Family Law & Child Custody Testing",
         image: njFamilyCustodyImg,
         imageAlt: "Everyday products compared against Chain of Custody Family Law testing",
+        pricing:
+          "Priced as the underlying urine/hair/EtG/PEth test plus chain-of-custody or court-admissible documentation fees.",
         details: [
           {
             label: "Purpose",
@@ -534,6 +585,8 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "Personal / Parental / Peace-of-Mind Testing",
         image: njPersonalPeaceImg,
         imageAlt: "Rapid screening cup for Personal and Peace-of-Mind Testing",
+        pricing:
+          "Priced as the underlying urine/hair/EtG/breath test (optional COC documentation adds a clinic fee).",
         details: [
           {
             label: "Purpose",
@@ -545,6 +598,8 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "SCRAM CAM (Continuous Alcohol Monitoring Ankle Bracelet)",
         image: njScramCamImg,
         imageAlt: "Alcohol and substance monitoring for SCRAM CAM compliance",
+        pricing:
+          "~$300–$360+/month (~$10–$15/day depending on jurisdiction/distributor, plus activation/install fees).",
         details: [
           {
             label: "Purpose",
@@ -556,6 +611,8 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "Remote Breathalyzer / Soberlink Monitoring",
         image: njRemoteBreathalyzerImg,
         imageAlt: "Handheld remote breathalyzer monitoring device",
+        pricing:
+          "~$80–$285+/month depending on tier, device rental/purchase, and monitoring level.",
         details: [
           {
             label: "Purpose",
@@ -567,6 +624,8 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "School, Collegiate & Youth Athletics Testing",
         image: njSchoolAthleticsImg,
         imageAlt: "Social substance screening for School and Athletics Testing",
+        pricing:
+          "Priced as the underlying urine/hair/EtG/breath test plus chain-of-custody or program reporting fees.",
         details: [
           {
             label: "Purpose",
@@ -578,6 +637,8 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "Rehabilitation, Sober Living & Recovery House Testing",
         image: njRehabRecoveryImg,
         imageAlt: "Recovery compliance screening for Rehabilitation and Sober Living",
+        pricing:
+          "Priced as the underlying urine/hair/EtG/breath test plus chain-of-custody or court documentation fees.",
         details: [
           {
             label: "Purpose",
@@ -589,6 +650,8 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "Pre-Surgical & Pain Management Compliance Testing",
         image: njPresurgicalPainImg,
         imageAlt: "Clinical specialist preparing Pre-Surgical and Pain Management testing",
+        pricing:
+          "Priced as the underlying urine/hair/EtG/breath test plus clinical confirmation or documentation fees.",
         details: [
           {
             label: "Purpose",
@@ -600,6 +663,8 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "Choosing the Right Specimen Matrix for Non-Job Cases",
         image: njSpecimenMatrixImg,
         imageAlt: "Keratin nail specimen matrix for long-term non-job testing",
+        pricing:
+          "Priced by selected matrix (urine ~$45–$100+, EtG ~$40–$85+, hair/nail ~$115–$375+) plus COC fees.",
         details: [
           {
             label: "Matrix Selection",
@@ -611,6 +676,8 @@ const TESTING_CATEGORIES_ACCORDION = [
         title: "Legal Chain of Custody Documentation for Non-Job Cases",
         image: njLegalCocImg,
         imageAlt: "Gloved hand verifying urine temperature strip and Chain of Custody seal",
+        pricing:
+          "Underlying urine/hair/EtG/breath test price plus chain-of-custody or court-admissible documentation fees.",
         details: [
           {
             label: "Court Admissibility",
@@ -738,7 +805,14 @@ export default function TestingServicesAccordion({ expandedCategory, onToggleCat
                             }}
                           />
                         )}
-                        <CardContent sx={{ p: 2.5, flexGrow: 1 }}>
+                        <CardContent
+                          sx={{
+                            p: 2.5,
+                            flexGrow: 1,
+                            display: "flex",
+                            flexDirection: "column",
+                          }}
+                        >
                           <Typography
                             variant="subtitle1"
                             fontWeight={700}
@@ -749,7 +823,7 @@ export default function TestingServicesAccordion({ expandedCategory, onToggleCat
                             {card.title}
                           </Typography>
                           <Divider sx={{ my: 1.25 }} />
-                          <Stack spacing={1.25}>
+                          <Stack spacing={1.25} sx={{ flexGrow: 1 }}>
                             {card.details.map((item) => (
                               <Typography
                                 key={item.label}
@@ -767,6 +841,46 @@ export default function TestingServicesAccordion({ expandedCategory, onToggleCat
                               </Typography>
                             ))}
                           </Stack>
+                          {card.pricing && (
+                            <Box
+                              sx={{
+                                mt: 2,
+                                pt: 1.5,
+                                px: 1.5,
+                                pb: 1.25,
+                                borderRadius: 1.5,
+                                bgcolor: "#F0F5F9",
+                                border: "1px solid",
+                                borderColor: "divider",
+                              }}
+                            >
+                              <Stack
+                                direction="row"
+                                spacing={0.5}
+                                alignItems="center"
+                                sx={{ mb: 0.5 }}
+                              >
+                                <AttachMoneyIcon
+                                  sx={{ fontSize: "1rem", color: "secondary.main" }}
+                                />
+                                <Typography
+                                  variant="caption"
+                                  fontWeight={700}
+                                  color="secondary.main"
+                                  sx={{ textTransform: "uppercase", letterSpacing: 0.4 }}
+                                >
+                                  Typical Pricing
+                                </Typography>
+                              </Stack>
+                              <Typography
+                                variant="caption"
+                                color="text.primary"
+                                sx={{ display: "block", lineHeight: 1.45, fontWeight: 500 }}
+                              >
+                                {card.pricing}
+                              </Typography>
+                            </Box>
+                          )}
                         </CardContent>
                       </Card>
                     </Grid>
